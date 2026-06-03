@@ -59,8 +59,8 @@ const TRANSLATIONS = {
         planPremium: "Premium",
         perMonth: "/month",
         recommended: "Best Value",
-        freeFeat1: "AI word search",
-        freeFeat2: "Up to 2 decks",
+        freeFeat1: "AI word search (7 searches / week)",
+        freeFeat2: "Up to 3 decks",
         freeFeat3: "Up to 50 words per deck",
         freeFeat4: "Last 50 searches saved",
         freeFeat5: "Spaced repetition reviews",
@@ -69,7 +69,7 @@ const TRANSLATIONS = {
         premFeat3: "Full search history",
         premFeat4: "Text-to-speech for all content",
         pricingRegionalNote: "Price shown at checkout in your local currency.",
-        pricingNote: "All plans include AI word search, spaced repetition, and text-to-speech.",
+        pricingNote: "Premium unlocks unlimited AI searches, unlimited decks, and full history.",
 
         // ===== お問い合わせセクション =====
         contactTitle: "Contact",
@@ -233,8 +233,8 @@ const TRANSLATIONS = {
         planPremium: "プレミアム",
         perMonth: "/月",
         recommended: "おすすめ",
-        freeFeat1: "AI単語検索",
-        freeFeat2: "デッキ最大2個",
+        I単語検索freeFeat1: "AI単語検索（週7回まで）",
+        freeFeat2: "デッキ最大3個",
         freeFeat3: "1デッキあたり最大50単語",
         freeFeat4: "検索履歴 最新50件",
         freeFeat5: "スペーシング復習",
@@ -243,7 +243,7 @@ const TRANSLATIONS = {
         premFeat3: "検索履歴 無制限",
         premFeat4: "全コンテンツの音声読み上げ",
         pricingRegionalNote: "",
-        pricingNote: "すべてのプランにAI検索・スペーシング復習・音声読み上げが含まれます。",
+        pricingNote: "プレミアムでAI検索無制限・デッキ無制限・検索履歴無制限になります。",
 
         // ===== お問い合わせ =====
         contactTitle: "お問い合わせ",
