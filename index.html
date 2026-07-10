@@ -352,11 +352,16 @@
                     <div class="pricing-header">
                         <h3 data-i18n="planPremium">Premium</h3>
                     </div>
+                    <div class="billing-toggle" id="billingToggle">
+                        <button type="button" class="billing-toggle-btn active" data-billing="monthly" data-i18n="billingMonthly">Monthly</button>
+                        <button type="button" class="billing-toggle-btn" data-billing="annual" data-i18n="billingAnnual">Annual</button>
+                    </div>
                     <div class="price" id="premiumPrice">
                         <span class="price-currency" id="priceCurrency">¥</span>
-                        <span class="price-amount" id="priceAmount">350</span>
-                        <span class="price-period" data-i18n="perMonth">/month</span>
+                        <span class="price-amount" id="priceAmount">600</span>
+                        <span class="price-period" id="pricePeriod">/month</span>
                     </div>
+                    <p class="price-annual-note" id="priceAnnualNote"></p>
                     <p class="price-regional-note" id="regionalNote" data-i18n="pricingRegionalNote"></p>
                     <ul class="pricing-features">
                         <li><i data-lucide="check"></i><span data-i18n="premFeat1"></span></li>

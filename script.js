@@ -7,6 +7,13 @@
 // ===== 言語管理 =====
 
 let currentLanguage = 'en';
+let currentBilling = 'monthly';
+
+/** プレミアムの料金設定（日本円・固定） */
+const PREMIUM_PRICING = {
+    monthly: { amount: 600, periodKey: 'perMonth' },
+    annual:  { amount: 5800, periodKey: 'perYear' }
+};
 
 /** ブラウザ言語を検出して日本語なら'ja'を返す */
 function detectLanguage() {
@@ -41,26 +48,66 @@ function updateContent() {
 }
 
 /**
- * プレミアム料金表示を言語で切り替える
- * 日本語: ¥350/月（固定）
+ * プレミアム料金表示を言語・支払いサイクルで切り替える
+ * 日本語: ¥600/月 または ¥5,800/年（トグルで切替、固定）
  * 英語: 金額を非表示にして「Price shown at checkout...」を表示
  */
 function updatePricing() {
-    const priceBlockEl  = document.getElementById('premiumPrice');
+    const priceBlockEl   = document.getElementById('premiumPrice');
     const regionalNoteEl = document.getElementById('regionalNote');
+    const toggleEl       = document.getElementById('billingToggle');
+    const annualNoteEl   = document.getElementById('priceAnnualNote');
+    const amountEl       = document.getElementById('priceAmount');
+    const periodEl       = document.getElementById('pricePeriod');
     if (!priceBlockEl) return;
 
     if (currentLanguage === 'ja') {
         priceBlockEl.style.display = 'flex';
         if (regionalNoteEl) regionalNoteEl.style.display = 'none';
+        if (toggleEl) toggleEl.style.display = 'flex';
+
+        const plan = PREMIUM_PRICING[currentBilling];
+        const t = TRANSLATIONS.ja;
+        if (amountEl) amountEl.textContent = plan.amount.toLocaleString('ja-JP');
+        if (periodEl) periodEl.textContent = t[plan.periodKey];
+
+        if (annualNoteEl) {
+            if (currentBilling === 'annual') {
+                annualNoteEl.style.display = 'block';
+                annualNoteEl.textContent = t.annualSavingsNote;
+            } else {
+                annualNoteEl.style.display = 'none';
+            }
+        }
     } else {
         priceBlockEl.style.display = 'none';
+        if (toggleEl) toggleEl.style.display = 'none';
+        if (annualNoteEl) annualNoteEl.style.display = 'none';
         if (regionalNoteEl) {
             regionalNoteEl.style.display = 'block';
             regionalNoteEl.textContent = TRANSLATIONS.en.pricingRegionalNote;
         }
     }
 }
+
+/** 月払い/年払いトグルのクリックを処理 */
+function setBilling(billing) {
+    if (!PREMIUM_PRICING[billing]) return;
+    currentBilling = billing;
+    document.querySelectorAll('.billing-toggle-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-billing') === billing);
+    });
+    updatePricing();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const toggleEl = document.getElementById('billingToggle');
+    if (toggleEl) {
+        toggleEl.querySelectorAll('.billing-toggle-btn').forEach(btn => {
+            btn.addEventListener('click', () => setBilling(btn.getAttribute('data-billing')));
+        });
+    }
+});
 
 
 // ===== 検索デモアニメーション =====

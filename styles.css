@@ -652,10 +652,35 @@ section { padding: 100px 0; }
 
 .pricing-header h3 { font-size: 22px; font-weight: 700; color: var(--crimson); margin-bottom: 16px; }
 
+.billing-toggle {
+    display: flex; background: rgba(255,255,255,0.15);
+    border-radius: 999px; padding: 4px; gap: 4px;
+    margin-bottom: 20px; width: fit-content;
+}
+.billing-toggle-btn {
+    border: none; background: transparent; cursor: pointer;
+    font-family: inherit; font-size: 13px; font-weight: 700;
+    color: var(--white); padding: 8px 18px; border-radius: 999px;
+    transition: all 0.2s; opacity: 0.75;
+}
+.billing-toggle-btn:hover { opacity: 1; }
+.billing-toggle-btn.active {
+    background: var(--white); color: var(--crimson);
+    opacity: 1; box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
 .price { display: flex; align-items: baseline; gap: 2px; margin-bottom: 4px; }
 .price-currency { font-size: 20px; font-weight: 700; color: var(--crimson); }
 .price-amount { font-size: 48px; font-weight: 800; color: var(--crimson); line-height: 1; }
 .price-period { font-size: 15px; color: var(--text-light); margin-left: 4px; }
+
+.price-annual-note {
+    font-size: 13px; font-weight: 600; color: var(--white);
+    background: rgba(255,255,255,0.18);
+    border-radius: 10px; padding: 6px 12px;
+    margin-bottom: 16px; line-height: 1.5;
+    display: none;
+}
 
 .price-regional-note {
     font-size: 13px; color: var(--text-light);
