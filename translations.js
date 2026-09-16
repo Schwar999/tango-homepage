@@ -17,6 +17,7 @@ const TRANSLATIONS = {
         heroSubtitle: "Type a word — or try <em>\"stairs in Spanish\"</em> — and Tango instantly builds a flashcard with definitions, pronunciation, and examples.",
         getOnGooglePlay: "Get it on Google Play",
         androidOnly: "Available for Android",
+        demoAdditionalInfo: "Additional Info",
 
         // ===== 機能セクション =====
         featuresTitle: "Why Tango?",
@@ -33,6 +34,8 @@ const TRANSLATIONS = {
         feature5Desc: "See your mastery level per word and watch your vocabulary expand over time.",
         feature6Title: "Community Decks",
         feature6Desc: "Share your decks with other learners — or download quality decks they've already built.",
+        feature7Title: "Every Meaning, Organized",
+        feature7Desc: "Words with more than one meaning? Tango splits them out clearly — with its own reading, part of speech, and examples for each — so nothing gets confused.",
 
         // ===== 使い方セクション =====
         howTitle: "How It Works",
@@ -72,6 +75,7 @@ const TRANSLATIONS = {
         premFeat2: "Unlimited words per deck",
         premFeat3: "Full search history",
         premFeat4: "Text-to-speech for all content",
+        premFeat5: "Bonus word trivia & origin stories",
         pricingRegionalNote: "Price shown at checkout in your local currency.",
         pricingNote: "Premium unlocks unlimited AI searches, unlimited decks, and full history.",
 
@@ -195,6 +199,7 @@ const TRANSLATIONS = {
         heroSubtitle: "「階段 スペイン語」のように入力するだけで、AIが単語を調べてフラッシュカードに変換。検索しながら自然と単語帳が育ちます。",
         getOnGooglePlay: "Google Playで入手",
         androidOnly: "Android版 提供中",
+        demoAdditionalInfo: "追加情報",
 
         // ===== 機能セクション =====
         featuresTitle: "Tangoとは？",
@@ -211,6 +216,8 @@ const TRANSLATIONS = {
         feature5Desc: "単語ごとの習熟度を記録・可視化。自分の語彙力が着実に増えているのが一目でわかります。",
         feature6Title: "コミュニティデッキ",
         feature6Desc: "自分の単語帳を公開したり、他のユーザーが作った質の高い単語帳をそのままダウンロードして使えます。",
+        feature7Title: "複数の意味も整理して表示",
+        feature7Desc: "同じ単語でも意味が複数あるときは、読み方・品詞・例文をそれぞれの意味ごとに分けて表示。意味の混同を防ぎます。",
 
         // ===== 使い方セクション =====
         howTitle: "使い方",
@@ -241,7 +248,7 @@ const TRANSLATIONS = {
         billingAnnual: "年払い",
         annualSavingsNote: "年間契約なら5,800円/年（月あたり約483円）。月払いより1,400円おトク！",
         recommended: "おすすめ",
-        I単語検索freeFeat1: "AI単語検索（週7回まで）",
+        freeFeat1: "AI単語検索（週7回まで）",
         freeFeat2: "デッキ最大3個",
         freeFeat3: "1デッキあたり最大50単語",
         freeFeat4: "検索履歴 最新50件",
@@ -250,6 +257,7 @@ const TRANSLATIONS = {
         premFeat2: "単語数 無制限",
         premFeat3: "検索履歴 無制限",
         premFeat4: "全コンテンツの音声読み上げ",
+        premFeat5: "単語にまつわる豆知識・語源も表示",
         pricingRegionalNote: "",
         pricingNote: "プレミアムでAI検索無制限・デッキ無制限・検索履歴無制限になります。",
 

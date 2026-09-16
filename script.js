@@ -119,25 +119,32 @@ const DEMO_EXAMPLES = [
         query:   'stair in Spanish',
         word:    'escalera',
         reading: '/es.ka.ˈle.ra/',
-        def:     'A noun meaning "staircase" in Spanish. Used for indoor or outdoor stairs in a building.',
+        senses: [
+            { pos: 'noun', def: 'A staircase. Used for indoor or outdoor stairs in a building.', example: 'La escalera está a la derecha.' }
+        ],
         hint:    'Used when talking about stairs in buildings.',
-        example: 'La escalera está a la derecha.'
+        funFact: '"Escalera" is also Spanish for "ladder" — the same word covers both, unlike in English.'
     },
     {
         query:   'forgive in French',
         word:    'pardonner',
         reading: '/paʁ.dɔ.ne/',
-        def:     'To forgive; to excuse someone for a fault or mistake.',
+        senses: [
+            { pos: 'verb', def: 'To forgive; to excuse someone for a fault or mistake.', example: 'Je te pardonne pour tout.' }
+        ],
         hint:    'Used in both formal and informal situations.',
-        example: 'Je te pardonne pour tout.'
+        funFact: '"Pardonner" shares its root with the English word "pardon" — both come from Latin perdonare.'
     },
     {
-        query:   'みかん 英語',
-        word:    'mandarin',
-        reading: '/ˈmæn.də.rɪn/',
-        def:     'A small, sweet citrus fruit with a loose skin. Also called tangerine.',
-        hint:    'Also referred to as "mandarin orange" in everyday speech.',
-        example: 'I eat a mandarin every morning.'
+        query:   'bank',
+        word:    'bank',
+        reading: '/bæŋk/',
+        senses: [
+            { pos: 'noun', def: 'A financial institution that holds and manages money.', example: 'I need to deposit this check at the bank.' },
+            { pos: 'noun', def: 'The land alongside a river or lake.', example: 'We had a picnic on the river bank.' }
+        ],
+        hint:    'Two unrelated meanings, same spelling — Tango sorts them out for you.',
+        funFact: '"Bank" (the financial kind) comes from Italian banca ("bench") — medieval money changers worked at a bench in the marketplace.'
     }
 ];
 
@@ -146,7 +153,7 @@ let demoTimer = null;
 
 // デモに使うDOM要素（一度だけ取得してキャッシュ）
 let elHome, elSearchScreen, elSearchText, elLoading, elResult;
-let elWord, elReading, elDef, elHint, elHintBox, elExample;
+let elWord, elReading, elSensesContainer, elHint, elHintBox, elFunFactBox, elFunFact;
 let elHomeInput, elHomeTyped, elHomeCursor, elHomePlaceholder;
 
 /** DOM要素をキャッシュする */
@@ -158,10 +165,11 @@ function cacheDemoElements() {
     elResult           = document.getElementById('demoResult');
     elWord             = document.getElementById('demoWord');
     elReading          = document.getElementById('demoReading');
-    elDef              = document.getElementById('demoDef');
+    elSensesContainer  = document.getElementById('demoSenses');
     elHint             = document.getElementById('demoHint');
     elHintBox          = document.getElementById('demoHintBox');
-    elExample          = document.getElementById('demoExample');
+    elFunFactBox       = document.getElementById('demoFunFactBox');
+    elFunFact          = document.getElementById('demoFunFact');
     // ホーム画面の入力要素
     elHomeInput        = document.getElementById('demoHomeInput');
     elHomeTyped        = document.getElementById('demoHomeTyped');
@@ -232,6 +240,46 @@ function typeInHomeInput(text, onDone) {
 
 // ===== 結果表示 =====
 
+/**
+ * 意味ブロック（品詞バッジ・定義・例文）を動的に描画する。
+ * アプリの詳細セクションと同じ構成: 意味が複数ある場合のみ番号バッジを表示。
+ * @param {Array} senses - [{pos, def, example}, ...]
+ */
+function renderSenses(senses) {
+    if (!elSensesContainer) return;
+    elSensesContainer.innerHTML = '';
+    const showNumber = senses.length >= 2;
+
+    senses.forEach((sense, i) => {
+        const block = document.createElement('div');
+        block.className = 'demo-sense-block';
+
+        const numHtml = showNumber
+            ? `<span class="demo-sense-num">${i + 1}</span>`
+            : '';
+        const posHtml = sense.pos
+            ? `<span class="demo-pos-badge">${sense.pos}</span>`
+            : '';
+
+        block.innerHTML = `
+            <div class="demo-sense-header">${numHtml}${posHtml}</div>
+            <p class="demo-def-text">${sense.def}</p>
+            <div class="demo-example-row">
+                <span class="demo-example-num">1.</span>
+                <span class="demo-example-sentence">${sense.example}</span>
+                <div class="demo-example-icons">
+                    <i data-lucide="copy" class="demo-example-icon"></i>
+                    <i data-lucide="volume-2" class="demo-example-icon demo-icon-blue"></i>
+                </div>
+            </div>
+        `;
+        elSensesContainer.appendChild(block);
+    });
+
+    // 動的に追加したLucideアイコンを描画
+    if (window.lucide) lucide.createIcons();
+}
+
 /** ローディングドットを表示したあとに結果カードをフェードインさせる */
 function showLoadingThenResult(example) {
     if (elLoading) elLoading.classList.add('visible');
@@ -242,9 +290,13 @@ function showLoadingThenResult(example) {
         // 結果データをセット
         if (elWord)    elWord.textContent    = example.word;
         if (elReading) elReading.textContent = example.reading;
-        if (elDef)     elDef.textContent     = example.def;
-        if (elHint)    elHint.textContent    = example.hint;
-        if (elExample) elExample.textContent = example.example;
+        renderSenses(example.senses || []);
+
+        if (elHintBox) elHintBox.style.display = example.hint ? 'flex' : 'none';
+        if (elHint)    elHint.textContent      = example.hint || '';
+
+        if (elFunFactBox) elFunFactBox.style.display = example.funFact ? 'flex' : 'none';
+        if (elFunFact)    elFunFact.textContent       = example.funFact || '';
 
         if (elResult) elResult.classList.add('visible');
 

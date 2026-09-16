@@ -24,6 +24,15 @@
     --demo-amber-bdr:#FFE082;   /* amber[200]: ヒントボックスボーダー */
     --demo-amber-txt:#92400E;   /* amber[900]: ヒントテキスト */
     --demo-amber-ico:#F59E0B;   /* amber[500]: ヒントアイコン */
+    --demo-teal-bg:  #E0F2F1;   /* teal[50]: 追加情報ボックス背景 */
+    --demo-teal-bdr: #B2DFDB;   /* teal[100]: 追加情報ボックスボーダー */
+    --demo-teal-txt: #004D40;   /* teal[900]: 追加情報テキスト */
+    --demo-teal-lbl: #00695C;   /* teal[800]: 追加情報ラベル */
+    --demo-teal-ico: #00796B;   /* teal[700]: 追加情報アイコン */
+    --demo-pos-bg:   #E3F2FD;   /* blue[50]: 品詞バッジ背景 */
+    --demo-pos-txt:  #1976D2;   /* blue[700]: 品詞バッジテキスト */
+    --demo-num-bg:   #E8EAF6;   /* indigo[50]: 意味番号バッジ背景 */
+    --demo-num-txt:  #3949AB;   /* indigo[700]: 意味番号バッジテキスト */
 
     /* 共通 */
     --bg:            #F5F5F5;
@@ -410,7 +419,21 @@ body {
 .demo-def-text {
     font-size: 12px; color: #424242;
     line-height: 1.55; margin-bottom: 8px;
-    padding-bottom: 8px; border-bottom: 1px solid #F0F0F0;
+}
+
+/* 品詞バッジ・意味番号バッジ（複数の意味があるときだけ番号を表示） */
+.demo-sense-block { margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid #F0F0F0; }
+.demo-sense-block:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.demo-sense-header { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
+.demo-sense-num {
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--demo-num-bg); color: var(--demo-num-txt);
+    font-size: 9px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.demo-pos-badge {
+    font-size: 10px; font-weight: 500; color: var(--demo-pos-txt);
+    background: var(--demo-pos-bg); border-radius: 4px; padding: 2px 6px;
 }
 
 /* 使い方ヒントボックス（アプリのオレンジボックスそのまま） */
@@ -425,7 +448,19 @@ body {
 .demo-hint-icon { width: 13px; height: 13px; color: var(--demo-amber-ico); flex-shrink: 0; margin-top: 1px; }
 .demo-hint-text { font-size: 10.5px; color: var(--demo-amber-txt); line-height: 1.45; }
 
-.demo-examples-label { font-size: 11px; color: #757575; margin-bottom: 4px; }
+/* 追加情報ボックス（プレミアム限定・アプリのteal[50]ボックスそのまま） */
+.demo-funfact-box {
+    background: var(--demo-teal-bg);
+    border: 1px solid var(--demo-teal-bdr);
+    border-radius: 8px;
+    padding: 7px 10px;
+    display: flex; gap: 6px; align-items: flex-start;
+    margin-bottom: 8px;
+}
+.demo-funfact-icon { width: 13px; height: 13px; color: var(--demo-teal-ico); flex-shrink: 0; margin-top: 1px; }
+.demo-funfact-body { display: flex; flex-direction: column; gap: 2px; }
+.demo-funfact-label { font-size: 9.5px; font-weight: 600; color: var(--demo-teal-lbl); }
+.demo-funfact-text { font-size: 10.5px; color: var(--demo-teal-txt); line-height: 1.45; }
 
 .demo-example-row {
     display: flex; align-items: flex-start; gap: 5px;

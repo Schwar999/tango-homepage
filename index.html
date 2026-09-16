@@ -146,20 +146,19 @@
                                                     <i data-lucide="volume-2" class="demo-icon-btn demo-icon-blue"></i>
                                                 </div>
                                             </div>
-                                            <p id="demoDef" class="demo-def-text"></p>
+                                            <!-- 意味ブロック（JSが1〜2件を動的に描画。複数意味の場合は番号バッジ付き） -->
+                                            <div id="demoSenses" class="demo-senses-container"></div>
                                             <!-- ヒントボックス（アンバー背景・アプリそのまま） -->
                                             <div id="demoHintBox" class="demo-hint-box">
                                                 <i data-lucide="lightbulb" class="demo-hint-icon"></i>
                                                 <span id="demoHint" class="demo-hint-text"></span>
                                             </div>
-                                            <p class="demo-examples-label">Example:</p>
-                                            <div class="demo-example-row">
-                                                <span class="demo-example-num">1.</span>
-                                                <span id="demoExample" class="demo-example-sentence"></span>
-                                                <div class="demo-example-icons">
-                                                    <i data-lucide="copy" class="demo-example-icon"></i>
-                                                    <i data-lucide="volume-2"
-                                                        class="demo-example-icon demo-icon-blue"></i>
+                                            <!-- 追加情報ボックス（プレミアム限定・teal背景・アプリそのまま） -->
+                                            <div id="demoFunFactBox" class="demo-funfact-box">
+                                                <i data-lucide="info" class="demo-funfact-icon"></i>
+                                                <div class="demo-funfact-body">
+                                                    <span class="demo-funfact-label" data-i18n="demoAdditionalInfo">Additional Info</span>
+                                                    <span id="demoFunFact" class="demo-funfact-text"></span>
                                                 </div>
                                             </div>
                                         </div>
@@ -246,6 +245,11 @@
                     <div class="feature-icon icon-navy"><i data-lucide="share-2"></i></div>
                     <h3 data-i18n="feature6Title">Community Decks</h3>
                     <p data-i18n="feature6Desc"></p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon icon-crimson"><i data-lucide="split"></i></div>
+                    <h3 data-i18n="feature7Title">Every Meaning, Organized</h3>
+                    <p data-i18n="feature7Desc"></p>
                 </div>
             </div>
         </div>
@@ -368,6 +372,7 @@
                         <li><i data-lucide="check"></i><span data-i18n="premFeat2"></span></li>
                         <li><i data-lucide="check"></i><span data-i18n="premFeat3"></span></li>
                         <li><i data-lucide="check"></i><span data-i18n="premFeat4"></span></li>
+                        <li><i data-lucide="check"></i><span data-i18n="premFeat5"></span></li>
                     </ul>
                     <a href="https://play.google.com/store/apps/details?id=com.backpacks.tango" target="_blank"
                         class="btn-primary-white" data-i18n="downloadApp">Download</a>
