@@ -16,7 +16,8 @@ const TRANSLATIONS = {
         heroTitle: "Search Any Word.<br>Build Your Vocabulary.",
         heroSubtitle: "Type a word — or try <em>\"stairs in Spanish\"</em> — and Tango instantly builds a flashcard with definitions, pronunciation, and examples.",
         getOnGooglePlay: "Get it on Google Play",
-        androidOnly: "Available for Android",
+        getOnAppStore: "Download on the App Store",
+        platformNote: "Available for Android &amp; iOS",
         demoAdditionalInfo: "Additional Info",
 
         // ===== 機能セクション =====
@@ -90,6 +91,7 @@ const TRANSLATIONS = {
         footerDownload: "Download",
         footerRights: "All rights reserved.",
         googlePlay: "Google Play",
+        appStore: "App Store",
         commerceLink: "Specified Commercial Transactions",
         termsLink: "Terms of Service",
         privacyLink: "Privacy Policy",
@@ -198,7 +200,8 @@ const TRANSLATIONS = {
         heroTitle: "単語を検索して、<br>語彙力を育てよう。",
         heroSubtitle: "「階段 スペイン語」のように入力するだけで、AIが単語を調べてフラッシュカードに変換。検索しながら自然と単語帳が育ちます。",
         getOnGooglePlay: "Google Playで入手",
-        androidOnly: "Android版 提供中",
+        getOnAppStore: "App Storeでダウンロード",
+        platformNote: "Android・iOS 両対応",
         demoAdditionalInfo: "追加情報",
 
         // ===== 機能セクション =====
@@ -272,6 +275,7 @@ const TRANSLATIONS = {
         footerDownload: "ダウンロード",
         footerRights: "All rights reserved.",
         googlePlay: "Google Play",
+        appStore: "App Store",
         commerceLink: "特定商取引法に基づく表記",
         termsLink: "利用規約",
         privacyLink: "プライバシーポリシー",
