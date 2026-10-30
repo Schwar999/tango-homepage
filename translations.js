@@ -371,3 +371,83 @@ const TRANSLATIONS = {
         privacyContact: "プライバシーに関するお問い合わせ：",
     }
 };
+
+Object.assign(TRANSLATIONS.en, {
+  heroTitle: "Search any word.<br>Remember it for good.",
+  heroSubtitle: "Look up words in any language, save them to a deck, and review them with flashcards just before you forget.",
+  featuresTitle: "What Tango can do", featuresSubtitle: "From a quick lookup to long-term memory, all in one app.",
+  feature1Title: "Any language, any length", feature1Desc: "Search words, phrases and whole sentences in 60+ languages. Add tags like a language or a field to narrow down the meaning.",
+  feature2Title: "Everything on one screen", feature2Desc: "Multiple meanings, readings, translated examples, synonyms, related words, usage hints and etymology. Tap any synonym or related word to search it next.",
+  feature3Title: "Search from any app", feature3Desc: "Select text in your browser or any app and choose Search in Tango. The result arrives as a notification, and one tap saves it to your deck.",
+  feature4Title: "Swipe to sort", feature4Desc: "Go through your search history card by card. Swipe right to add a word, left to skip. Only the words you want to learn remain.",
+  feature5Title: "Flashcards that move fast", feature5Desc: "Tap to flip, then swipe or choose from four ratings. Undo the last card, hear pronunciation, or flip the quiz with Meaning Flashcards (Premium).",
+  feature6Title: "Review before you forget", feature6Desc: "Each rating sets the next review date automatically. Pick days and times per deck, and Tango reminds you.",
+  feature7Title: "A quiet study log", feature7Desc: "Days you studied are marked on a calendar. No streaks, no goals, no pressure.",
+  feature8Title: "Your decks, your way", feature8Desc: "Organize with folders and colors, and move words freely. Import up to 1,000 words at once from a CSV file.",
+  scTitle: "A closer look", scSubtitle: "Look it up, keep it, remember it.",
+  sc1Title: "More than a definition", sc1Desc: "Synonyms and related words are one tap from a new search. Usage hints and etymology give each word something to hold on to.",
+  sc2Title: "Select. Search. Save.", sc2Desc: "Highlight a word in any app and pick Search in Tango. The result arrives as a notification with a button to save it.",
+  sc3Title: "Tap to flip, tap to rate", sc3Desc: "Try the card. Rate how well you knew it, and Tango sets the next review for you.",
+  sc4Title: "Built around how memory works", sc4Desc: "Memory fades fast at first, then slowly. Tango brings each word back just before you'd forget it, so the gaps keep growing.",
+  curveA: "Without review", curveB: "With Tango",
+  uiHintL: "Usage hint", uiHint: "Also means \"ladder\" in everyday Spanish.", uiEtyL: "Etymology", uiEty: "From Latin scalaria, from scala \"ladder\".", uiSynL: "Synonyms", uiRelL: "Related words",
+  uiSelPre: "Take the", uiSelPost: "to the third floor.", uiSelMenu: "Search in Tango", uiNotif: "A set of steps connecting the floors of a building.", uiNotifBtn: "Add to My Vocabulary",
+  flipTap: "Tap to flip", flipDef: "A set of steps connecting the floors of a building.", flipTr: "The stairs are on the right.",
+  rate1: "Forgot", rate2: "Hard", rate3: "Good", rate4: "Easy",
+  howTitle: "From search to memory", howSubtitle: "Four steps, repeated.",
+  step1Title: "Search", step1Desc: "Type a word or sentence, or send one from another app.",
+  step2Title: "Save", step2Desc: "Add it to a deck with one tap.",
+  step3Title: "Review", step3Desc: "Flip the cards and rate how well you knew each one.",
+  step4Title: "Remember", step4Desc: "Reviews return at the right time, until the word is yours.",
+  communityTitle: "Deck Store", communitySubtitle: "Learn from decks others have built.",
+  communityDesc: "Browse decks by category or keyword, download them, and publish your own.",
+  stb1: "Ratings and reviews on every deck", stb2: "Author pages with pinned decks", stb3: "An update badge when an author improves a deck", stb4: "Share a deck with a link",
+  communityNote: "Downloading decks of more than 200 words requires Premium.",
+  deckN1: "JLPT N3 Vocabulary", deckM1: "420 words", deckN2: "Business Spanish", deckM2: "280 words", deckUpd: "Update available", deckN3: "Medical Terms (EN)", deckM3: "350 words",
+  freeFeat1: "AI search: 10 in stock, +1 every 30 min", freeFeat2: "Up to 5 decks", freeFeat3: "Up to 100 words per deck", freeFeat4: "Last 50 searches in history", freeFeat5: "Flashcards and reminders",
+  premFeat1: "Unlimited AI search", premFeat2: "Unlimited decks", premFeat3: "Up to 1,000 words per deck", premFeat4: "Unlimited history", premFeat5: "Meaning Flashcards and extra info"
+});
+Object.assign(TRANSLATIONS.ja, {
+  heroTitle: "知らない単語を、<br>その場で調べて、忘れない。",
+  heroSubtitle: "どの言語の単語も、意味・例文・語源までAIがまとめて表示。デッキに保存して、忘れるころにフラッシュカードで復習できます。",
+  featuresTitle: "Tangoでできること", featuresSubtitle: "調べるだけで終わらせない。記憶に残るまでを、1つのアプリで。",
+  feature1Title: "60以上の言語に対応", feature1Desc: "単語はもちろん、フレーズや文章も検索できます。言語や分野をタグで指定すれば、知りたい意味に絞り込めます。",
+  feature2Title: "知りたいことが、1画面で", feature2Desc: "複数の意味、読み、訳つきの例文、類義語・関連語、使い方のヒント、語源まで。類義語や関連語はタップしてそのまま検索できます。",
+  feature3Title: "どのアプリからでも検索", feature3Desc: "ブラウザなどで文字を選んで「Tangoで検索」。意味が通知に表示され、ワンタップでデッキに保存できます。",
+  feature4Title: "スワイプで仕分け", feature4Desc: "検索した単語の履歴を、カードをめくる感覚で整理。右にスワイプで追加、左でスキップ。覚えたい単語だけが残ります。",
+  feature5Title: "テンポよく回せるフラッシュカード", feature5Desc: "タップでめくって、スワイプか4段階で評価。ひとつ前に戻せて、発音の読み上げにも対応。意味から単語を答えるモードはプレミアムで使えます。",
+  feature6Title: "忘れる前に復習", feature6Desc: "評価に応じて次の復習日を自動で調整。デッキごとに曜日と時間を決めておけば、通知でお知らせします。",
+  feature7Title: "静かな学習記録", feature7Desc: "学習した日がカレンダーに残ります。連続記録や目標で急かすことはありません。",
+  feature8Title: "デッキを自分好みに", feature8Desc: "フォルダや色で整理でき、単語の移動も自由。CSVファイルから最大1,000語をまとめて取り込めます。",
+  scTitle: "アプリの中身をのぞく", scSubtitle: "調べる、残す、思い出す。そのための機能を紹介します。",
+  sc1Title: "意味だけで終わらない", sc1Desc: "類義語や関連語をタップすれば、そのまま次の検索へ。使い方のヒントや語源が、覚えるときの手がかりになります。",
+  sc2Title: "選ぶだけで、検索から保存まで", sc2Desc: "どのアプリでも、単語を選んで「Tangoで検索」。結果は通知で届き、ボタンひとつで保存できます。",
+  sc3Title: "めくって、評価するだけ", sc3Desc: "カードをタップしてみてください。覚えていたかを選ぶと、次の復習日が自動で決まります。",
+  sc4Title: "記憶のしくみに合わせて", sc4Desc: "記憶は、はじめは早く、だんだんゆっくり薄れていきます。Tangoは忘れる直前に復習を出すので、間隔は少しずつ広がっていきます。",
+  curveA: "復習しない場合", curveB: "Tangoで復習",
+  uiHintL: "使い方のヒント", uiHint: "日常会話では「はしご」の意味でも使われます。", uiEtyL: "語源", uiEty: "ラテン語の scalaria（scala「はしご」）に由来します。", uiSynL: "類義語", uiRelL: "関連語",
+  uiSelPre: "Take the", uiSelPost: "to the third floor.", uiSelMenu: "Tangoで検索", uiNotif: "建物の階と階をつなぐ、段になった通路。", uiNotifBtn: "マイ単語帳に追加",
+  flipTap: "タップでめくる", flipDef: "建物の階と階をつなぐ、段になった通路。", flipTr: "階段は右側にあります。",
+  rate1: "忘れた", rate2: "難しい", rate3: "覚えた", rate4: "簡単",
+  howTitle: "検索から記憶まで", howSubtitle: "この流れを繰り返すだけです。",
+  step1Title: "検索", step1Desc: "知りたい単語や文を入力。ほかのアプリから送ることもできます。",
+  step2Title: "保存", step2Desc: "ワンタップでデッキに追加します。",
+  step3Title: "復習", step3Desc: "カードをめくって、覚えていたかを評価します。",
+  step4Title: "定着", step4Desc: "ちょうどよいタイミングで復習が届き、少しずつ自分の言葉になります。",
+  communityTitle: "デッキストア", communitySubtitle: "ほかの人が作ったデッキで、すぐに学習。",
+  communityDesc: "カテゴリやキーワードでデッキを探して、ダウンロードするだけ。自分のデッキを公開することもできます。",
+  stb1: "レビューと評価で選べる", stb2: "作者ページでデッキをまとめてチェック", stb3: "作者が更新するとバッジでお知らせ", stb4: "リンクでデッキを共有",
+  communityNote: "200語を超えるデッキのダウンロードにはプレミアムが必要です。",
+  deckN1: "JLPT N3 単語", deckM1: "420語", deckN2: "ビジネススペイン語", deckM2: "280語", deckUpd: "更新あり", deckN3: "医学英単語", deckM3: "350語",
+  freeFeat1: "AI検索 10回分のストック（30分ごとに1回復）", freeFeat2: "デッキは5つまで", freeFeat3: "1デッキ100語まで", freeFeat4: "履歴は直近50件", freeFeat5: "フラッシュカードと復習通知",
+  premFeat1: "AI検索が無制限", premFeat2: "デッキ数が無制限", premFeat3: "1デッキ1,000語まで", premFeat4: "履歴が無制限", premFeat5: "意味フラッシュカードと豆知識"
+});
+
+Object.assign(TRANSLATIONS.en, {
+  feature9Title: "Hear it spoken",
+  feature9Desc: "Listen to any word or example sentence with one tap. Turn on auto-play to hear each result as soon as you search."
+});
+Object.assign(TRANSLATIONS.ja, {
+  feature9Title: "聞いて覚える",
+  feature9Desc: "単語も例文も、ボタンひとつで読み上げ。検索するたびに自動で再生する設定もあります。"
+});

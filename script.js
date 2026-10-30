@@ -40,6 +40,7 @@ function setLanguage(lang) {
 
 /** data-i18n属性を持つ全要素に翻訳テキストを適用 */
 function updateContent() {
+    setTimeout(()=>{ if (window.runDemo) runDemo(); }, 0);
     const t = TRANSLATIONS[currentLanguage];
     document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
@@ -110,251 +111,76 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
-// ===== 検索デモアニメーション =====
-// 【フロー】
-// ホーム画面 → ホームの検索バーでタイピング → 画面遷移 → 上部バーに完成クエリ表示 → 結果表示
 
-const DEMO_EXAMPLES = [
-    {
-        query:   'stair in Spanish',
-        word:    'escalera',
-        reading: '/es.ka.ˈle.ra/',
-        senses: [
-            { pos: 'noun', def: 'A staircase. Used for indoor or outdoor stairs in a building.', example: 'La escalera está a la derecha.' }
-        ],
-        hint:    'Used when talking about stairs in buildings.',
-        funFact: '"Escalera" is also Spanish for "ladder" — the same word covers both, unlike in English.'
-    },
-    {
-        query:   'forgive in French',
-        word:    'pardonner',
-        reading: '/paʁ.dɔ.ne/',
-        senses: [
-            { pos: 'verb', def: 'To forgive; to excuse someone for a fault or mistake.', example: 'Je te pardonne pour tout.' }
-        ],
-        hint:    'Used in both formal and informal situations.',
-        funFact: '"Pardonner" shares its root with the English word "pardon" — both come from Latin perdonare.'
-    },
-    {
-        query:   'bank',
-        word:    'bank',
-        reading: '/bæŋk/',
-        senses: [
-            { pos: 'noun', def: 'A financial institution that holds and manages money.', example: 'I need to deposit this check at the bank.' },
-            { pos: 'noun', def: 'The land alongside a river or lake.', example: 'We had a picnic on the river bank.' }
-        ],
-        hint:    'Two unrelated meanings, same spelling — Tango sorts them out for you.',
-        funFact: '"Bank" (the financial kind) comes from Italian banca ("bench") — medieval money changers worked at a bench in the marketplace.'
-    }
-];
-
-let demoIndex = 0;
-let demoTimer = null;
-
-// デモに使うDOM要素（一度だけ取得してキャッシュ）
-let elHome, elSearchScreen, elSearchText, elLoading, elResult;
-let elWord, elReading, elSensesContainer, elHint, elHintBox, elFunFactBox, elFunFact;
-let elHomeInput, elHomeTyped, elHomeCursor, elHomePlaceholder;
-
-/** DOM要素をキャッシュする */
-function cacheDemoElements() {
-    elHome             = document.getElementById('demoHome');
-    elSearchScreen     = document.getElementById('demoSearchScreen');
-    elSearchText       = document.getElementById('demoSearchText');
-    elLoading          = document.getElementById('demoLoading');
-    elResult           = document.getElementById('demoResult');
-    elWord             = document.getElementById('demoWord');
-    elReading          = document.getElementById('demoReading');
-    elSensesContainer  = document.getElementById('demoSenses');
-    elHint             = document.getElementById('demoHint');
-    elHintBox          = document.getElementById('demoHintBox');
-    elFunFactBox       = document.getElementById('demoFunFactBox');
-    elFunFact          = document.getElementById('demoFunFact');
-    // ホーム画面の入力要素
-    elHomeInput        = document.getElementById('demoHomeInput');
-    elHomeTyped        = document.getElementById('demoHomeTyped');
-    elHomeCursor       = document.getElementById('demoHomeCursor');
-    elHomePlaceholder  = document.getElementById('demoHomePlaceholder');
+// ===== デモ: 検索 → 追加 → フラッシュカード =====
+const DEMO = {
+  en: { typed:'stairs', tag:'Spanish', ph:'Enter a word', word:'escalera', read:'/es.ka.ˈle.ɾa/', pos:'noun (f.)', def:'A set of steps connecting the floors of a building.',
+    hintL:'Usage hint', hint:'Also means "ladder" in everyday Spanish.', etyL:'Etymology', ety:'From Latin scalaria, from scala "ladder".', synL:'Synonyms', syn:['escalinata'], relL:'Related words', rel:['peldaño','barandilla','ascensor'],
+    exL:'Examples', ex:'La escalera está a la derecha.', tr:'The stairs are on the right.', sel:'Select a deck:', deck:'My Vocabulary', add:'+ Add to Deck', added:'Added to deck',
+    nav:['Search','Decks','History'], decks:'Decks', prog:"Today's Progress 0/1", words:'1 word', flip:'Tap to flip', rate:['Forgot','Hard','Good','Easy'], next:'Next review: tomorrow' },
+  ja: { typed:'階段', tag:'スペイン語', ph:'単語を入力', word:'escalera', read:'/es.ka.ˈle.ɾa/', pos:'名詞（女性）', def:'建物の階と階をつなぐ、段になった通路。',
+    hintL:'使い方のヒント', hint:'日常会話では「はしご」の意味でも使われます。', etyL:'語源', ety:'ラテン語の scalaria（scala「はしご」）に由来します。', synL:'類義語', syn:['escalinata'], relL:'関連語', rel:['peldaño','barandilla','ascensor'],
+    exL:'例文', ex:'La escalera está a la derecha.', tr:'階段は右側にあります。', sel:'デッキを選択:', deck:'マイ単語帳', add:'+ デッキに追加', added:'デッキに追加しました',
+    nav:['検索','デッキ','履歴'], decks:'デッキ', prog:'今日の進捗 0/1', words:'1語', flip:'タップでめくる', rate:['忘れた','難しい','覚えた','簡単'], next:'次回の復習: 明日' }
+};
+const $d = id => document.getElementById(id);
+let demoT = [];
+function at(ms, fn) { demoT.push(setTimeout(fn, ms)); }
+function dmShow(id) {
+  ['dmHome','dmSearch','dmDecks','dmFlash'].forEach(s => $d(s).classList.toggle('on', s === id));
+  const k = (id === 'dmDecks' || id === 'dmFlash') ? 1 : 0;
+  document.querySelectorAll('.dm-nav span').forEach((n, i) => n.classList.toggle('on', i === k));
 }
-
-// ===== 画面表示制御 =====
-
-/** ホーム画面を表示し、検索画面を隠す */
-function showHomeScreen() {
-    if (elHome)         elHome.style.display         = 'flex';
-    if (elSearchScreen) elSearchScreen.style.display = 'none';
+function dmScroll(to, dur) {
+  const el = $d('dmScroll'), from = el.scrollTop, t0 = performance.now();
+  (function f(t) { const p = Math.min(1, (t - t0) / dur); el.scrollTop = from + (to - from) * p; if (p < 1) requestAnimationFrame(f); })(t0);
 }
-
-/**
- * 検索画面へ遷移する
- * 上部バーには完成したクエリをそのままセット（タイピングなし）
- * @param {string} query - 表示するクエリテキスト
- */
-function transitionToSearchScreen(query) {
-    if (elHome)         elHome.style.display         = 'none';
-    if (elSearchScreen) elSearchScreen.style.display = 'flex';
-    // 上部バーに完成クエリを一括セット
-    if (elSearchText)   elSearchText.textContent     = query;
-    // ローディングと結果をリセット
-    if (elLoading)      elLoading.classList.remove('visible');
-    if (elResult)       elResult.classList.remove('visible');
+function dmBuild(d) {
+  $d('dmPh').textContent = d.ph; $d('dmTag').textContent = d.tag + ' ×'; $d('dmTag2').textContent = d.tag + ' ×';
+  document.querySelectorAll('.dm-nav em').forEach((e, i) => e.textContent = d.nav[i]);
+  const chips = a => a.map(x => `<i>${x}</i>`).join('');
+  $d('dmRes').innerHTML = `<div class="r-card"><div class="r-word"><span>${d.word}</span><span><i></i><i></i><i></i></span></div>
+    <span class="r-pos">${d.pos}</span><span class="r-read">${d.read}</span><div class="r-def">${d.def}</div>
+    <div class="r-box" style="background:#FFF8E1;border-color:#FFE082;color:#6D4C00"><b>${d.hintL}</b>${d.hint}</div>
+    <div class="r-box" style="background:#F3E5F5;border-color:#CE93D8;color:#4A148C"><b>${d.etyL}</b>${d.ety}</div>
+    <div class="r-box" style="background:#E8F5E9;border-color:#A5D6A7;color:#1B5E20"><b>${d.synL}</b>${chips(d.syn)}</div>
+    <div class="r-box" style="background:#E3F2FD;border-color:#90CAF9;color:#0D47A1"><b>${d.relL}</b>${chips(d.rel)}</div>
+    <div class="r-ex">${d.ex}<small>${d.tr}</small></div></div>
+    <div class="r-deck"><small>${d.sel}</small><div class="r-sel"><span>${d.deck}</span><span>▾</span></div><span class="r-btn" id="dmAdd">${d.add}</span></div>`;
+  $d('dmDecksT').textContent = d.decks; $d('dmDeckN').textContent = d.deck; $d('dmDeckW').textContent = d.words; $d('dmProgT').textContent = d.prog;
+  $d('dmFN').textContent = d.deck; $d('dmFW').textContent = d.word; $d('dmFP').textContent = d.read; $d('dmFT').textContent = d.flip;
+  $d('dmBack').innerHTML = `<span>${d.def}</span><i style="font-style:italic">${d.ex}</i><small>${d.tr}</small>`;
+  document.querySelectorAll('#dmRate span').forEach((e, i) => { e.textContent = d.rate[i]; e.classList.remove('press'); });
 }
-
-// ===== ホーム画面入力操作 =====
-
-/** ホーム入力欄を初期状態（プレースホルダー表示）にリセットする */
-function resetHomeInput() {
-    if (elHomeTyped)       elHomeTyped.textContent  = '';
-    if (elHomePlaceholder) elHomePlaceholder.style.display = 'inline';
-    if (elHomeCursor)      elHomeCursor.style.display      = 'none';
-    if (elHomeInput)       elHomeInput.classList.remove('active');
-}
-
-/** ホーム入力欄をアクティブ状態にする（青いフォーカスボーダー） */
-function activateHomeInput() {
-    if (elHomePlaceholder) elHomePlaceholder.style.display = 'none';
-    if (elHomeCursor)      elHomeCursor.style.display      = 'inline';
-    if (elHomeInput)       elHomeInput.classList.add('active');
-}
-
-/**
- * ホーム画面の検索バーに1文字ずつタイピングアニメーションを行う
- * @param {string}   text   - タイプするテキスト
- * @param {Function} onDone - 完了コールバック
- */
-function typeInHomeInput(text, onDone) {
-    if (!elHomeTyped) { onDone(); return; }
-
-    let i = 0;
-    function typeChar() {
-        if (i < text.length) {
-            elHomeTyped.textContent += text[i];
-            i++;
-            demoTimer = setTimeout(typeChar, 58);
-        } else {
-            onDone();
-        }
-    }
-    typeChar();
-}
-
-// ===== 結果表示 =====
-
-/**
- * 意味ブロック（品詞バッジ・定義・例文）を動的に描画する。
- * アプリの詳細セクションと同じ構成: 意味が複数ある場合のみ番号バッジを表示。
- * @param {Array} senses - [{pos, def, example}, ...]
- */
-function renderSenses(senses) {
-    if (!elSensesContainer) return;
-    elSensesContainer.innerHTML = '';
-    const showNumber = senses.length >= 2;
-
-    senses.forEach((sense, i) => {
-        const block = document.createElement('div');
-        block.className = 'demo-sense-block';
-
-        const numHtml = showNumber
-            ? `<span class="demo-sense-num">${i + 1}</span>`
-            : '';
-        const posHtml = sense.pos
-            ? `<span class="demo-pos-badge">${sense.pos}</span>`
-            : '';
-
-        block.innerHTML = `
-            <div class="demo-sense-header">${numHtml}${posHtml}</div>
-            <p class="demo-def-text">${sense.def}</p>
-            <div class="demo-example-row">
-                <span class="demo-example-num">1.</span>
-                <span class="demo-example-sentence">${sense.example}</span>
-                <div class="demo-example-icons">
-                    <i data-lucide="copy" class="demo-example-icon"></i>
-                    <i data-lucide="volume-2" class="demo-example-icon demo-icon-blue"></i>
-                </div>
-            </div>
-        `;
-        elSensesContainer.appendChild(block);
-    });
-
-    // 動的に追加したLucideアイコンを描画
-    if (window.lucide) lucide.createIcons();
-}
-
-/** ローディングドットを表示したあとに結果カードをフェードインさせる */
-function showLoadingThenResult(example) {
-    if (elLoading) elLoading.classList.add('visible');
-
-    demoTimer = setTimeout(() => {
-        if (elLoading) elLoading.classList.remove('visible');
-
-        // 結果データをセット
-        if (elWord)    elWord.textContent    = example.word;
-        if (elReading) elReading.textContent = example.reading;
-        renderSenses(example.senses || []);
-
-        if (elHintBox) elHintBox.style.display = example.hint ? 'flex' : 'none';
-        if (elHint)    elHint.textContent      = example.hint || '';
-
-        if (elFunFactBox) elFunFactBox.style.display = example.funFact ? 'flex' : 'none';
-        if (elFunFact)    elFunFact.textContent       = example.funFact || '';
-
-        if (elResult) elResult.classList.add('visible');
-
-        // 2.5秒後に次のサイクルへ
-        demoTimer = setTimeout(nextCycle, 2500);
-    }, 750);
-}
-
-/** 結果を消してホームへ戻り、次の例へ */
-function nextCycle() {
-    if (elResult) elResult.classList.remove('visible');
-
-    demoTimer = setTimeout(() => {
-        demoIndex = (demoIndex + 1) % DEMO_EXAMPLES.length;
-        runDemo();
-    }, 500);
-}
-
-/**
- * デモの1サイクルを実行する
- * 【フロー】ホーム表示 → ホーム入力でタイピング → 画面遷移 → ローディング → 結果表示
- */
 function runDemo() {
-    const example = DEMO_EXAMPLES[demoIndex];
-
-    // 1. ホーム画面を表示・入力リセット
-    showHomeScreen();
-    resetHomeInput();
-
-    // 2. 1秒後にホームの検索バーでタイピング開始
-    demoTimer = setTimeout(() => {
-        activateHomeInput();
-
-        typeInHomeInput(example.query, () => {
-            // 3. タイピング完了後、0.45秒待って画面遷移（「検索した」感を演出）
-            demoTimer = setTimeout(() => {
-
-                // 4. 検索画面へ遷移（上部バーに完成クエリを表示）
-                transitionToSearchScreen(example.query);
-
-                // 5. 画面遷移から0.3秒後にローディング開始
-                demoTimer = setTimeout(() => {
-                    showLoadingThenResult(example);
-                }, 300);
-
-            }, 450);
-        });
-    }, 1000);
+  demoT.forEach(clearTimeout); demoT = [];
+  const d = DEMO[currentLanguage] || DEMO.en; dmBuild(d);
+  dmShow('dmHome'); $d('dmTyped').textContent = ''; $d('dmPh').style.display = ''; $d('dmInput').classList.remove('f');
+  $d('dmTag').classList.remove('on'); $d('dmLoad').hidden = false; $d('dmRes').hidden = true; $d('dmScroll').scrollTop = 0;
+  $d('dmNext').textContent = ''; $d('dmFront').hidden = false; $d('dmBack').hidden = true; $d('dmDeckCard').classList.remove('press');
+  document.querySelector('.dm-prog i').style.width = '0';
+  let t = 900;
+  at(t, () => { $d('dmInput').classList.add('f'); $d('dmPh').style.display = 'none'; });
+  [...d.typed].forEach((ch, i) => at(t + 300 + i * 150, () => { $d('dmTyped').textContent += ch; }));
+  t += 300 + d.typed.length * 150 + 500;
+  at(t, () => $d('dmTag').classList.add('on')); t += 1100;
+  at(t, () => { $d('dmQ').textContent = d.typed; $d('dmTag2').classList.add('on'); dmShow('dmSearch'); }); t += 1200;
+  at(t, () => { $d('dmLoad').hidden = true; $d('dmRes').hidden = false; }); t += 1500;
+  at(t, () => dmScroll(150, 1500)); t += 2300;
+  at(t, () => dmScroll($d('dmScroll').scrollHeight, 1500)); t += 2300;
+  at(t, () => $d('dmAdd').classList.add('press')); t += 450;
+  at(t, () => { const b = $d('dmAdd'); b.classList.add('done'); b.textContent = '✓ ' + d.added; }); t += 1600;
+  at(t, () => dmShow('dmDecks')); t += 900;
+  at(t, () => document.querySelector('.dm-prog i').style.width = '0'); t += 1100;
+  at(t, () => $d('dmDeckCard').classList.add('press')); t += 450;
+  at(t, () => dmShow('dmFlash')); t += 1500;
+  at(t, () => { $d('dmFront').hidden = true; $d('dmBack').hidden = false; }); t += 2600;
+  at(t, () => $d('dmGood').classList.add('press')); t += 500;
+  at(t, () => { $d('dmNext').textContent = d.next; }); t += 2800;
+  at(t, runDemo);
 }
-
-/** デモアニメーションのエントリーポイント */
-function startDemo() {
-    cacheDemoElements();
-    if (!elHome) return; // デモ要素がなければスキップ
-    showHomeScreen();
-    runDemo();
-}
-
+function cacheDemoElements() {}
+function startDemo() { runDemo(); }
 
 // ===== その他のユーティリティ =====
 
@@ -400,7 +226,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setLanguage(lang);
 
     // Lucideアイコンを生成（data-lucide属性をSVGに変換）
-    lucide.createIcons();
+    void 0;
 
     setCurrentYear();
     initSmoothScroll();
@@ -408,4 +234,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // デモアニメーション（少し遅らせてページ描画を優先）
     setTimeout(startDemo, 600);
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  const f = document.getElementById('flip'); if (!f) return;
+  f.addEventListener('click', () => f.classList.toggle('flipped'));
+  document.querySelectorAll('.ui-rate span').forEach(b => b.addEventListener('click', () => f.classList.remove('flipped')));
 });

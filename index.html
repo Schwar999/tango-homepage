@@ -9,8 +9,7 @@
         content="Tango turns any word search into a flashcard. AI-powered cross-language search with spaced repetition built in.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Kodchasan&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 
@@ -76,140 +75,13 @@
 
             <!-- 右カラム: アプリUIを忠実に再現したスマホモックアップ -->
             <div class="hero-demo">
-                <div class="phone-frame">
-                    <div class="phone-notch"></div>
-                    <div class="phone-screen">
-
-                        <!-- コンテンツエリア（ホームと検索画面を絶対配置で切り替える） -->
-                        <div class="demo-content-area">
-
-                            <!-- STATE 1: ホーム画面 -->
-                            <div id="demoHome" class="demo-screen demo-home-screen">
-                                <div class="demo-home-top">
-                                    <div class="demo-avatar-circle"></div>
-                                </div>
-                                <div class="demo-home-center">
-                                    <img src="tango_logo.png" alt="Tango" class="demo-app-logo">
-                                    <!-- ホーム検索バー: ここでタイピングアニメーションを行う -->
-                                    <div class="demo-home-input" id="demoHomeInput">
-                                        <i data-lucide="search" class="demo-home-search-icon"></i>
-                                        <div class="demo-home-input-inner">
-                                            <!-- タイピング中に文字が入るspan -->
-                                            <span id="demoHomeTyped" class="demo-home-typed"></span>
-                                            <!-- 点滅カーソル（タイピング開始時に表示） -->
-                                            <span id="demoHomeCursor" class="demo-home-cursor">|</span>
-                                            <!-- プレースホルダー（タイピング開始時に非表示） -->
-                                            <span id="demoHomePlaceholder" class="demo-home-placeholder">Enter a
-                                                word...</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- STATE 2: 検索・結果画面 -->
-                            <div id="demoSearchScreen" class="demo-screen demo-search-screen">
-
-                                <!-- 上部検索バー: 画面遷移後、完成したクエリを静的に表示 -->
-                                <div class="demo-search-topbar">
-                                    <div class="demo-back-btn">
-                                        <i data-lucide="arrow-left"></i>
-                                    </div>
-                                    <div class="demo-search-pill">
-                                        <i data-lucide="search" class="demo-pill-icon"></i>
-                                        <!-- タイピングなし: 遷移時に完成クエリを一括セット -->
-                                        <span id="demoSearchText" class="demo-search-text"></span>
-                                        <!-- ×クリアボタン（アプリのUIに合わせて追加） -->
-                                        <button class="demo-clear-btn">
-                                            <i data-lucide="x"></i>
-                                        </button>
-                                    </div>
-                                    <div class="demo-go-btn">
-                                        <i data-lucide="arrow-right"></i>
-                                    </div>
-                                </div>
-
-                                <!-- 結果エリア（スクロール可） -->
-                                <div class="demo-results-area">
-
-                                    <!-- ローディングドット -->
-                                    <div id="demoLoading" class="demo-loading">
-                                        <div class="demo-dots">
-                                            <span></span><span></span><span></span>
-                                        </div>
-                                    </div>
-
-                                    <!-- 検索結果（フェードイン） -->
-                                    <div id="demoResult" class="demo-result-container">
-
-                                        <!-- 単語カード -->
-                                        <div class="demo-result-card">
-                                            <div class="demo-result-top-row">
-                                                <div class="demo-word-block">
-                                                    <div id="demoWord" class="demo-word"></div>
-                                                    <div id="demoReading" class="demo-reading"></div>
-                                                </div>
-                                                <div class="demo-result-icons">
-                                                    <i data-lucide="copy" class="demo-icon-btn"></i>
-                                                    <i data-lucide="volume-2" class="demo-icon-btn demo-icon-blue"></i>
-                                                </div>
-                                            </div>
-                                            <!-- 意味ブロック（JSが1〜2件を動的に描画。複数意味の場合は番号バッジ付き） -->
-                                            <div id="demoSenses" class="demo-senses-container"></div>
-                                            <!-- ヒントボックス（アンバー背景・アプリそのまま） -->
-                                            <div id="demoHintBox" class="demo-hint-box">
-                                                <i data-lucide="lightbulb" class="demo-hint-icon"></i>
-                                                <span id="demoHint" class="demo-hint-text"></span>
-                                            </div>
-                                            <!-- 追加情報ボックス（プレミアム限定・teal背景・アプリそのまま） -->
-                                            <div id="demoFunFactBox" class="demo-funfact-box">
-                                                <i data-lucide="info" class="demo-funfact-icon"></i>
-                                                <div class="demo-funfact-body">
-                                                    <span class="demo-funfact-label" data-i18n="demoAdditionalInfo">Additional Info</span>
-                                                    <span id="demoFunFact" class="demo-funfact-text"></span>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <!-- デッキ追加エリア（青いボックス） -->
-                                        <div class="demo-add-to-deck">
-                                            <div class="demo-deck-label-row">
-                                                <i data-lucide="bookmark" class="demo-deck-label-icon"></i>
-                                                <span class="demo-deck-label-text">Select a deck:</span>
-                                            </div>
-                                            <div class="demo-deck-dropdown">
-                                                <span>My Vocabulary</span>
-                                                <i data-lucide="chevron-down" class="demo-chevron-icon"></i>
-                                            </div>
-                                            <button class="demo-add-btn">
-                                                <i data-lucide="plus"></i>
-                                                <span>Add to deck</span>
-                                            </button>
-                                        </div>
-
-                                    </div><!-- /#demoResult -->
-                                </div><!-- /.demo-results-area -->
-                            </div><!-- /#demoSearchScreen -->
-
-                        </div><!-- /.demo-content-area -->
-
-                        <!-- ボトムナビ（常時表示） -->
-                        <div class="demo-bottom-nav">
-                            <div class="demo-nav-item demo-nav-active">
-                                <i data-lucide="search"></i>
-                                <span>Search</span>
-                            </div>
-                            <div class="demo-nav-item">
-                                <i data-lucide="layers"></i>
-                                <span>Decks</span>
-                            </div>
-                            <div class="demo-nav-item">
-                                <i data-lucide="history"></i>
-                                <span>History</span>
-                            </div>
-                        </div>
-
-                    </div><!-- /.phone-screen -->
-                </div><!-- /.phone-frame -->
+                <div class="phone-frame"><div class="phone-notch"></div><div class="phone-screen">
+ <div class="dm-s on" id="dmHome"><div class="dm-top"><i class="dm-av"></i></div><div class="dm-center"><img src="tango_logo.png" class="dm-logo" alt="Tango"><div class="dm-input" id="dmInput"><b class="dm-mag"></b><span id="dmTyped"></span><u id="dmCur">|</u><span id="dmPh" class="dm-ph"></span></div><div class="dm-tags"><span class="dm-tag" id="dmTag"></span><span class="dm-tag add">+ Tag</span></div></div></div>
+ <div class="dm-s" id="dmSearch"><div class="dm-bar"><span>&larr;</span><div class="dm-pill"><b class="dm-mag"></b><span id="dmQ"></span></div></div><div class="dm-tags l"><span class="dm-tag" id="dmTag2"></span></div><div class="dm-scroll" id="dmScroll"><div id="dmLoad"><i class="sk" style="width:55%"></i><i class="sk"></i><i class="sk" style="width:75%"></i></div><div id="dmRes" hidden></div></div></div>
+ <div class="dm-s" id="dmDecks"><h4 id="dmDecksT"></h4><div class="dm-deck" id="dmDeckCard"><i class="bar"></i><div><b id="dmDeckN"></b><small id="dmDeckW"></small><div class="dm-prog"><span id="dmProgT"></span><div><i></i></div></div></div></div></div>
+ <div class="dm-s" id="dmFlash"><div class="dm-fh"><span id="dmFN"></span><span>0 / 1</span></div><div class="dm-fc" id="dmFC"><div id="dmFront"><b id="dmFW"></b><small id="dmFP"></small><em id="dmFT"></em></div><div id="dmBack" hidden></div></div><div class="dm-rate" id="dmRate"><span></span><span></span><span id="dmGood"></span><span></span></div><p class="dm-next" id="dmNext"></p></div>
+ <div class="dm-nav"><span class="on"><b></b><em></em></span><span><b></b><em></em></span><span><b></b><em></em></span></div>
+</div></div>
                 <div class="phone-shadow"></div>
             </div><!-- /.hero-demo -->
 
@@ -219,122 +91,78 @@
     <!-- ===== 機能セクション ===== -->
     <section class="features" id="features">
         <div class="container">
-            <h2 class="section-title" data-i18n="featuresTitle">Why Tango?</h2>
-            <p class="section-subtitle" data-i18n="featuresSubtitle">From your first search to lasting memory</p>
+            <h2 class="section-title" data-i18n="featuresTitle"></h2>
+            <p class="section-subtitle" data-i18n="featuresSubtitle"></p>
             <div class="features-grid">
-                <!-- アイコンカラーをcrimson/navyで交互に配置 -->
-                <div class="feature-card">
-                    <div class="feature-icon icon-crimson"><i data-lucide="search"></i></div>
-                    <h3 data-i18n="feature1Title">Search Any Language</h3>
-                    <p data-i18n="feature1Desc"></p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon icon-navy"><i data-lucide="bookmark-plus"></i></div>
-                    <h3 data-i18n="feature2Title">One-Tap Flashcard</h3>
-                    <p data-i18n="feature2Desc"></p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon icon-crimson"><i data-lucide="brain"></i></div>
-                    <h3 data-i18n="feature3Title">Never Forget</h3>
-                    <p data-i18n="feature3Desc"></p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon icon-navy"><i data-lucide="volume-2"></i></div>
-                    <h3 data-i18n="feature4Title">Hear It Spoken</h3>
-                    <p data-i18n="feature4Desc"></p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon icon-crimson"><i data-lucide="trending-up"></i></div>
-                    <h3 data-i18n="feature5Title">Track Your Growth</h3>
-                    <p data-i18n="feature5Desc"></p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon icon-navy"><i data-lucide="share-2"></i></div>
-                    <h3 data-i18n="feature6Title">Community Decks</h3>
-                    <p data-i18n="feature6Desc"></p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon icon-crimson"><i data-lucide="split"></i></div>
-                    <h3 data-i18n="feature7Title">Every Meaning, Organized</h3>
-                    <p data-i18n="feature7Desc"></p>
-                </div>
+                <div class="feature-card"><div class="feature-pattern p1" data-n="01"></div><h3 data-i18n="feature1Title"></h3><p data-i18n="feature1Desc"></p></div>
+                <div class="feature-card"><div class="feature-pattern p2" data-n="02"></div><h3 data-i18n="feature2Title"></h3><p data-i18n="feature2Desc"></p></div>
+                <div class="feature-card"><div class="feature-pattern p3" data-n="03"></div><h3 data-i18n="feature3Title"></h3><p data-i18n="feature3Desc"></p></div>
+                <div class="feature-card"><div class="feature-pattern p4" data-n="04"></div><h3 data-i18n="feature4Title"></h3><p data-i18n="feature4Desc"></p></div>
+                <div class="feature-card"><div class="feature-pattern p5" data-n="05"></div><h3 data-i18n="feature5Title"></h3><p data-i18n="feature5Desc"></p></div>
+                <div class="feature-card"><div class="feature-pattern p6" data-n="06"></div><h3 data-i18n="feature6Title"></h3><p data-i18n="feature6Desc"></p></div>
+                <div class="feature-card"><div class="feature-pattern p7" data-n="07"></div><h3 data-i18n="feature7Title"></h3><p data-i18n="feature7Desc"></p></div>
+                <div class="feature-card"><div class="feature-pattern p8" data-n="08"></div><h3 data-i18n="feature8Title"></h3><p data-i18n="feature8Desc"></p></div>
+                <div class="feature-card"><div class="feature-pattern p9" data-n="09"></div><h3 data-i18n="feature9Title"></h3><p data-i18n="feature9Desc"></p></div>
             </div>
         </div>
     </section>
 
-    <!-- ===== 使い方セクション ===== -->
-    <section class="how-it-works" id="how-it-works">
-        <div class="container">
-            <h2 class="section-title" data-i18n="howTitle">How It Works</h2>
-            <p class="section-subtitle" data-i18n="howSubtitle">Search. Save. Review. Repeat.</p>
-            <div class="steps">
-                <!-- ステップ番号をcrimson/navyで交互に配置 -->
-                <div class="step">
-                    <div class="step-visual">
-                        <div class="step-number step-crimson">1</div>
-                    </div>
-                    <div class="step-content">
-                        <h3 data-i18n="step1Title">Search any word</h3>
-                        <p data-i18n="step1Desc"></p>
-                    </div>
-                </div>
-                <div class="step step-reverse">
-                    <div class="step-visual">
-                        <div class="step-number step-navy">2</div>
-                    </div>
-                    <div class="step-content">
-                        <h3 data-i18n="step2Title">Save to your deck</h3>
-                        <p data-i18n="step2Desc"></p>
-                    </div>
-                </div>
-                <div class="step">
-                    <div class="step-visual">
-                        <div class="step-number step-crimson">3</div>
-                    </div>
-                    <div class="step-content">
-                        <h3 data-i18n="step3Title">Review at the right moment</h3>
-                        <p data-i18n="step3Desc"></p>
-                    </div>
-                </div>
-                <div class="step step-reverse">
-                    <div class="step-visual">
-                        <div class="step-number step-navy">4</div>
-                    </div>
-                    <div class="step-content">
-                        <h3 data-i18n="step4Title">Build lasting vocabulary</h3>
-                        <p data-i18n="step4Desc"></p>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <!-- ===== ショーケース ===== -->
+    <section class="showcase" id="showcase"><div class="container">
+        <h2 class="section-title" data-i18n="scTitle"></h2><p class="section-subtitle" data-i18n="scSubtitle"></p>
+        <div class="sc-grid">
+        <div class="sc-panel"><div class="sc-stage s-a">
+            <div class="ui ui-detail"><div class="d-word"><b>escalera</b><small>/es.ka.ˈle.ɾa/</small></div>
+              <div class="d-box b-amb"><b data-i18n="uiHintL"></b><span data-i18n="uiHint"></span></div>
+              <div class="d-box b-pur"><b data-i18n="uiEtyL"></b><span data-i18n="uiEty"></span></div>
+              <div class="d-box b-grn"><b data-i18n="uiSynL"></b><i>escalinata</i><i>escaleras</i></div>
+              <div class="d-box b-blu"><b data-i18n="uiRelL"></b><i>peldaño</i><i>barandilla</i><i>ascensor</i></div></div>
+            </div><h3 data-i18n="sc1Title"></h3><p data-i18n="sc1Desc"></p></div>
+        <div class="sc-panel"><div class="sc-stage s-b">
+            <div class="ui ui-sel"><span data-i18n="uiSelPre"></span> <mark>escalera</mark> <span data-i18n="uiSelPost"></span><div class="menu" data-i18n="uiSelMenu"></div></div>
+            <div class="ui ui-notif"><small>Tango</small><b>escalera</b><span data-i18n="uiNotif"></span><button data-i18n="uiNotifBtn"></button></div>
+            </div><h3 data-i18n="sc2Title"></h3><p data-i18n="sc2Desc"></p></div>
+        <div class="sc-panel"><div class="sc-stage s-c">
+            <div class="flip" id="flip"><div class="flip-in">
+              <div class="face front"><b>escalera</b><small>/es.ka.ˈle.ɾa/</small><em data-i18n="flipTap"></em></div>
+              <div class="face back"><span data-i18n="flipDef"></span><i>La escalera está a la derecha.</i><i class="tr" data-i18n="flipTr"></i></div></div></div>
+            <div class="ui-rate"><span data-i18n="rate1"></span><span data-i18n="rate2"></span><span data-i18n="rate3"></span><span data-i18n="rate4"></span></div>
+            </div><h3 data-i18n="sc3Title"></h3><p data-i18n="sc3Desc"></p></div>
+        <div class="sc-panel"><div class="sc-stage s-d">
+            <svg viewBox="0 0 360 200" class="curve" role="img"><line x1="20" y1="185" x2="345" y2="185" stroke="#B8C2CC"/><line x1="20" y1="10" x2="20" y2="185" stroke="#B8C2CC"/>
+              <path d="M20 20 C70 140 150 172 340 182" fill="none" stroke="#B8C2CC" stroke-width="3" stroke-dasharray="6 6"/>
+              <path d="M20 20 Q50 80 90 96 L90 20 Q130 55 170 68 L170 20 Q220 42 270 50 L270 20 Q300 32 340 38" fill="none" stroke="#14606B" stroke-width="3.5"/>
+              <circle cx="90" cy="20" r="6" fill="#E46048"/><circle cx="170" cy="20" r="6" fill="#E46048"/><circle cx="270" cy="20" r="6" fill="#E46048"/></svg>
+            <div class="legend"><span><i style="background:#B8C2CC"></i><em data-i18n="curveA"></em></span><span><i style="background:#14606B"></i><em data-i18n="curveB"></em></span></div>
+            </div><h3 data-i18n="sc4Title"></h3><p data-i18n="sc4Desc"></p></div>
+        </div></div>
     </section>
 
-    <!-- ===== コミュニティデッキ ===== -->
-    <section class="community" id="community">
-        <div class="container">
-            <div class="community-inner">
-                <div class="community-text">
-                    <h2 class="section-title left-align" data-i18n="communityTitle">Community Decks</h2>
-                    <p class="section-subtitle left-align" data-i18n="communitySubtitle">Don't start from scratch</p>
-                    <p class="community-desc" data-i18n="communityDesc"></p>
-                    <p class="community-note" data-i18n="communityNote"></p>
-                </div>
-                <div class="community-visual">
-                    <div class="deck-card deck-card-1">
-                        <i data-lucide="book-open" class="deck-icon-crimson"></i>
-                        <span>JLPT N3 Vocabulary</span><small>420 words</small>
-                    </div>
-                    <div class="deck-card deck-card-2">
-                        <i data-lucide="book-open" class="deck-icon-navy"></i>
-                        <span>Business Spanish</span><small>280 words</small>
-                    </div>
-                    <div class="deck-card deck-card-3">
-                        <i data-lucide="book-open" class="deck-icon-crimson"></i>
-                        <span>Medical Terms EN</span><small>350 words</small>
-                    </div>
-                </div>
-            </div>
+    <!-- ===== 使い方（図解） ===== -->
+    <section class="how-it-works" id="how-it-works"><div class="container">
+        <h2 class="section-title" data-i18n="howTitle"></h2><p class="section-subtitle" data-i18n="howSubtitle"></p>
+        <div class="flow">
+            <div class="flow-item"><div class="fn fn1">1</div><h3 data-i18n="step1Title"></h3><p data-i18n="step1Desc"></p></div>
+            <div class="flow-item"><div class="fn fn2">2</div><h3 data-i18n="step2Title"></h3><p data-i18n="step2Desc"></p></div>
+            <div class="flow-item"><div class="fn fn3">3</div><h3 data-i18n="step3Title"></h3><p data-i18n="step3Desc"></p></div>
+            <div class="flow-item"><div class="fn fn4">4</div><h3 data-i18n="step4Title"></h3><p data-i18n="step4Desc"></p></div>
+        </div></div>
+    </section>
+
+    <!-- ===== デッキストア ===== -->
+    <section class="community" id="community"><div class="container"><div class="community-inner">
+        <div class="community-text">
+            <h2 class="section-title left-align" data-i18n="communityTitle"></h2>
+            <p class="section-subtitle left-align" data-i18n="communitySubtitle"></p>
+            <p class="community-desc" data-i18n="communityDesc"></p>
+            <ul class="store-list"><li data-i18n="stb1"></li><li data-i18n="stb2"></li><li data-i18n="stb3"></li><li data-i18n="stb4"></li></ul>
+            <p class="community-note" data-i18n="communityNote"></p>
         </div>
+        <div class="community-visual">
+            <div class="deck-card deck-card-1"><i class="dia"></i><span data-i18n="deckN1"></span><small data-i18n="deckM1"></small><em>★ 4.8</em></div>
+            <div class="deck-card deck-card-2"><i class="dia"></i><span data-i18n="deckN2"></span><small data-i18n="deckM2"></small><em data-i18n="deckUpd"></em></div>
+            <div class="deck-card deck-card-3"><i class="dia"></i><span data-i18n="deckN3"></span><small data-i18n="deckM3"></small><em>★ 4.6</em></div>
+        </div></div></div>
     </section>
 
     <!-- ===== 料金 ===== -->
@@ -349,11 +177,11 @@
                     </div>
                     <div class="price"><span class="price-currency">$</span><span class="price-amount">0</span></div>
                     <ul class="pricing-features">
-                        <li><i data-lucide="check"></i><span data-i18n="freeFeat1"></span></li>
-                        <li><i data-lucide="check"></i><span data-i18n="freeFeat2"></span></li>
-                        <li><i data-lucide="check"></i><span data-i18n="freeFeat3"></span></li>
-                        <li><i data-lucide="check"></i><span data-i18n="freeFeat4"></span></li>
-                        <li><i data-lucide="check"></i><span data-i18n="freeFeat5"></span></li>
+                        <li><i class="dia"></i><span data-i18n="freeFeat1"></span></li>
+                        <li><i class="dia"></i><span data-i18n="freeFeat2"></span></li>
+                        <li><i class="dia"></i><span data-i18n="freeFeat3"></span></li>
+                        <li><i class="dia"></i><span data-i18n="freeFeat4"></span></li>
+                        <li><i class="dia"></i><span data-i18n="freeFeat5"></span></li>
                     </ul>
                     <a href="#hero" class="btn-outline" data-i18n="downloadApp">Download</a>
                 </div>
@@ -374,11 +202,11 @@
                     <p class="price-annual-note" id="priceAnnualNote"></p>
                     <p class="price-regional-note" id="regionalNote" data-i18n="pricingRegionalNote"></p>
                     <ul class="pricing-features">
-                        <li><i data-lucide="check"></i><span data-i18n="premFeat1"></span></li>
-                        <li><i data-lucide="check"></i><span data-i18n="premFeat2"></span></li>
-                        <li><i data-lucide="check"></i><span data-i18n="premFeat3"></span></li>
-                        <li><i data-lucide="check"></i><span data-i18n="premFeat4"></span></li>
-                        <li><i data-lucide="check"></i><span data-i18n="premFeat5"></span></li>
+                        <li><i class="dia"></i><span data-i18n="premFeat1"></span></li>
+                        <li><i class="dia"></i><span data-i18n="premFeat2"></span></li>
+                        <li><i class="dia"></i><span data-i18n="premFeat3"></span></li>
+                        <li><i class="dia"></i><span data-i18n="premFeat4"></span></li>
+                        <li><i class="dia"></i><span data-i18n="premFeat5"></span></li>
                     </ul>
                     <a href="#hero" class="btn-primary-white" data-i18n="downloadApp">Download</a>
                 </div>
