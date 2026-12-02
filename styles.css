@@ -178,7 +178,7 @@ body {
     width: 272px;
     background: #1a1a1a;
     border-radius: 44px;
-    padding: 18px 14px 0 14px;
+    padding: 18px 14px 14px 14px; /* 下にも枠（ベゼル）を付け、画面の角が枠の丸みからはみ出さないようにする */
     box-shadow: 0 0 0 2px #333, 0 40px 80px rgba(0,0,0,0.5), 0 20px 40px rgba(0,0,0,0.25);
     position: relative;
 }
@@ -193,7 +193,7 @@ body {
 /* フォン画面: flexで縦積み（コンテンツ＋ボトムナビ） */
 .phone-screen {
     background: var(--white);
-    border-radius: 28px 28px 0 0;
+    border-radius: 30px; /* 枠の角丸 44px − 余白 14px */
     height: 520px;
     display: flex;
     flex-direction: column;
@@ -1082,3 +1082,78 @@ section+section{border-top:1px solid rgba(27,47,69,.08)}
 .dm-nav .on{color:#7E57C2}.dm-nav .on b{background:currentColor}
 
 .p9{background:repeating-radial-gradient(circle at 12% 50%,#F0C048 0 4px,transparent 4px 12px),#14606B}
+
+/* ===== よくある質問 ===== */
+.faq{background:var(--white)}
+.faq-list{max-width:760px;margin:44px auto 0;border-top:1px solid var(--border)}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-item summary{cursor:pointer;list-style:none;position:relative;padding:20px 44px 20px 0;font-size:17px;font-weight:600;color:var(--ink)}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:'+';position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:24px;font-weight:400;color:var(--coral)}
+.faq-item[open] summary::after{content:'\2212'}
+.faq-item summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.faq-item p{padding:0 44px 22px 0;color:var(--text-light);line-height:1.8;font-size:15px}
+.contact{border-top:1px solid var(--border)}
+
+/* ===== ショーケース（連続記録・通知・公開） ===== */
+.s-e{background:#E9F2E5!important}.s-f{background:#ECE8F5!important}.s-g{background:#E4EFF7!important}
+.ui-streak .st-top{display:flex;align-items:baseline;gap:6px}
+.ui-streak .st-num{font-size:44px;font-weight:800;line-height:1;color:var(--crimson)}
+.ui-streak .st-unit{font-size:14px;font-weight:600}
+.ui-streak .st-lab{margin-left:auto;font-size:11px;font-weight:700;color:#757575}
+.ui-streak .st-best{font-size:12px;color:#757575;margin:2px 0 12px}
+.ui-streak .st-goal{display:flex;justify-content:space-between;font-size:12px;font-weight:600}
+.ui-streak .st-bar{height:6px;margin-top:6px;border-radius:3px;background:#E0E0E0;overflow:hidden}
+.ui-streak .st-bar i{display:block;width:70%;height:100%;border-radius:3px;background:var(--coral)}
+.ui-rows{padding-top:4px;padding-bottom:4px}
+.ui-rows .row{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #EEEEEE;font-size:13px}
+.ui-rows .row:first-child{border-top:0}
+.ui-rows .row span:first-child{flex:1}
+.ui-rows .tm{flex:none;color:#757575;font-size:12px}
+.ui-rows .tg{flex:none;position:relative;width:34px;height:20px;border-radius:10px;background:#B0BEC5}
+.ui-rows .tg::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff}
+.ui-rows .tg.on{background:var(--teal)}.ui-rows .tg.on::after{left:16px}
+
+/* ===== ヒーロー直下のハイライト ===== */
+.highlights{padding:0;background:var(--white);border-bottom:1px solid var(--border)}
+.hl-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.hl{padding:30px 28px;border-left:1px solid var(--border)}
+.hl:first-child{border-left:0}
+.hl b{display:block;margin-bottom:4px;font-size:20px;font-weight:800;color:var(--crimson)}
+.hl span{font-size:14px;line-height:1.7;color:var(--text-light)}
+@media (max-width:760px){.hl-grid{grid-template-columns:1fr}.hl{padding:18px 4px;border-left:0;border-top:1px solid var(--border)}.hl:first-child{border-top:0}}
+
+/* ===== ほかにも ===== */
+.more{background:var(--bg)}
+.mini-list{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 56px;max-width:980px;margin:0 auto}
+.mini-list li{position:relative;padding:22px 0 22px 28px;border-top:1px solid var(--border)}
+.mini-list li::before{content:'';position:absolute;left:4px;top:31px;width:9px;height:9px;background:var(--coral);transform:rotate(45deg)}
+.mini-list h3{margin-bottom:6px;font-size:18px;font-weight:700;color:var(--ink)}
+.mini-list p{font-size:15px;line-height:1.75;color:var(--text-light)}
+
+/* ===== 最後の呼びかけ ===== */
+.cta-final{background:var(--crimson);color:var(--white);text-align:center}
+.cta-final h2{margin-bottom:12px;font-size:clamp(26px,3.6vw,42px);font-weight:800}
+.cta-final .cta-sub{margin-bottom:28px;font-size:18px;opacity:.9}
+.cta-final .hero-buttons{justify-content:center}
+.cta-final .hero-note{text-align:center;opacity:.8}
+
+/* ===== ヒーローのデモ: ホームのミニフラッシュカードと、デッキ一覧の連続学習カード ===== */
+.dm-mini{margin-top:6px;padding:7px 10px 9px;border:1px solid #B3E5FC;border-radius:14px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.06);text-align:center}
+.dm-mh{display:flex;justify-content:space-between;align-items:center;color:#757575;font-size:10px}
+.dm-mh i{font-style:normal;font-size:12px;color:#9E9E9E}
+.dm-mw{margin-top:2px;font-size:20px;font-weight:600}
+.dm-mini small{display:block;color:#757575;font-size:10px}
+.dm-mini em{display:block;margin-top:4px;font-style:normal;font-size:10px;color:#9E9E9E}
+.dm-streak{margin-bottom:10px;padding:9px 10px;border:1px solid #EEEEEE;border-radius:14px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.dm-st-h{display:flex;align-items:center;gap:6px;color:#757575;font-size:11px;font-weight:600}
+.dm-st-h b{margin-left:auto;font-size:15px;font-weight:400;color:#9E9E9E}
+.dm-flame{display:inline-block;width:9px;height:13px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:#FB8C00}
+.dm-st-r{display:flex;gap:10px;margin-top:8px}
+.dm-st-r>div{flex:1;min-width:0}
+.dm-st-r small{display:block;color:#757575;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dm-st-r strong{font-size:17px;font-weight:700}
+.dm-st-r em{margin-left:2px;font-style:normal;font-size:10px;color:#757575}
+.dm-st-g .bar{height:3px;margin-top:5px;border-radius:2px;background:#E0E0E0;overflow:hidden}
+.dm-st-g .bar i{display:block;width:0;height:100%;background:#7E57C2}
+
