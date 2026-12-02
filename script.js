@@ -220,9 +220,12 @@ function initScrollAnimations() {
 
 // ===== 初期化 =====
 document.addEventListener('DOMContentLoaded', () => {
-    // 言語: 保存済み → ブラウザ検出 → 英語 の優先順
+    // 言語: ページ指定（data-page-lang）→ 保存済み → ブラウザ検出 → 英語 の優先順
     let lang = 'en';
     try { lang = localStorage.getItem('tangoLang') || detectLanguage(); } catch(e) { lang = detectLanguage(); }
+    // /ja/ など、言語ごとの URL では、そのページの言語を優先する（保存済みの言語より先）
+    const pageLang = document.documentElement.getAttribute('data-page-lang');
+    if (pageLang && TRANSLATIONS[pageLang]) lang = pageLang;
     setLanguage(lang);
 
     // Lucideアイコンを生成（data-lucide属性をSVGに変換）

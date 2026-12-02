@@ -1082,3 +1082,15 @@ section+section{border-top:1px solid rgba(27,47,69,.08)}
 .dm-nav .on{color:#7E57C2}.dm-nav .on b{background:currentColor}
 
 .p9{background:repeating-radial-gradient(circle at 12% 50%,#F0C048 0 4px,transparent 4px 12px),#14606B}
+
+/* ===== よくある質問 ===== */
+.faq{background:var(--white)}
+.faq-list{max-width:760px;margin:44px auto 0;border-top:1px solid var(--border)}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-item summary{cursor:pointer;list-style:none;position:relative;padding:20px 44px 20px 0;font-size:17px;font-weight:600;color:var(--ink)}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:'+';position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:24px;font-weight:400;color:var(--coral)}
+.faq-item[open] summary::after{content:'\2212'}
+.faq-item summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.faq-item p{padding:0 44px 22px 0;color:var(--text-light);line-height:1.8;font-size:15px}
+.contact{border-top:1px solid var(--border)}

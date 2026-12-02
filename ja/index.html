@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ja" data-page-lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- seo:start（tools/prerender.mjs が出力。直接編集しない） -->
+    <title>Tango – 調べた単語を、忘れる前に復習できる単語帳アプリ</title>
+    <meta name="description" content="60以上の言語で単語や文を検索し、ワンタップでデッキに保存。忘れるころにフラッシュカードで復習できる、AI単語帳アプリ。AndroidとiOSに対応、無料で始められます。">
+    <link rel="canonical" href="https://tommy-tech.net/ja/">
+    <link rel="alternate" hreflang="en" href="https://tommy-tech.net/">
+    <link rel="alternate" hreflang="ja" href="https://tommy-tech.net/ja/">
+    <link rel="alternate" hreflang="x-default" href="https://tommy-tech.net/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Tango">
+    <meta property="og:title" content="Tango – 調べた単語を、忘れる前に復習できる単語帳アプリ">
+    <meta property="og:description" content="60以上の言語で単語や文を検索し、ワンタップでデッキに保存。忘れるころにフラッシュカードで復習できる、AI単語帳アプリ。AndroidとiOSに対応、無料で始められます。">
+    <meta property="og:url" content="https://tommy-tech.net/ja/">
+    <meta property="og:image" content="https://tommy-tech.net/tango_logo.png">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Tango – 調べた単語を、忘れる前に復習できる単語帳アプリ">
+    <meta name="twitter:description" content="60以上の言語で単語や文を検索し、ワンタップでデッキに保存。忘れるころにフラッシュカードで復習できる、AI単語帳アプリ。AndroidとiOSに対応、無料で始められます。">
+    <meta name="twitter:image" content="https://tommy-tech.net/tango_logo.png">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Tango","description":"60以上の言語で単語や文を検索し、ワンタップでデッキに保存。忘れるころにフラッシュカードで復習できる、AI単語帳アプリ。AndroidとiOSに対応、無料で始められます。","operatingSystem":"Android, iOS","applicationCategory":"EducationalApplication","inLanguage":"ja","url":"https://tommy-tech.net/ja/","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"無料で使えますか？","acceptedAnswer":{"@type":"Answer","text":"はい。無料プランでは、AI検索（10回分のストックが30分ごとに1回復）、5つまでのデッキ、フラッシュカードと復習通知が使えます。プレミアムでは、検索とデッキ数の上限がなくなります。"}},{"@type":"Question","name":"どの言語で検索できますか？","acceptedAnswer":{"@type":"Answer","text":"60以上の言語に対応しています。「stairs in Spanish」や「みかん 英語」のように、1回の検索で言語を混ぜることもできます。"}},{"@type":"Question","name":"プレミアムの解約方法は？","acceptedAnswer":{"@type":"Answer","text":"Google Playの「定期購入」→ Tango から、またはiPhoneの「設定」→ 自分の名前 →「サブスクリプション」→ Tango から、いつでも解約できます。現在の請求期間が終わるまで、プレミアムは使えます。"}},{"@type":"Question","name":"通知がたくさん届きませんか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。通知は1日1通までで、その日にすでに学習していれば届きません。通知設定で、種類ごとのオン・オフや、おやすみ時間帯を決められます。"}},{"@type":"Question","name":"アカウントとデータを削除できますか？","acceptedAnswer":{"@type":"Answer","text":"はい。アプリの「設定 → アカウント → アカウントを削除」から行えます。データは30日以内に削除され、有効なサブスクリプションもキャンセルされます。"}},{"@type":"Question","name":"作ったデッキを共有できますか？","acceptedAnswer":{"@type":"Answer","text":"はい。デッキストアに公開するか、リンクで共有できます。ストアからダウンロードした語を含むデッキは、自分で追加した語が30%以上あれば公開できます。"}}]}</script>
+    <!-- seo:end -->
+    <link rel="icon" type="image/svg+xml" href="../file.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Kodchasan&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+
+    <!-- ===== ナビゲーション ===== -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="logo-link">
+                <img src="../tango_logo.png" alt="Tango" class="nav-logo-img">
+            </a>
+            <div class="nav-menu">
+                <a href="#features" data-i18n="navFeatures">機能</a>
+                <a href="#how-it-works" data-i18n="navHowItWorks">使い方</a>
+                <a href="#pricing" data-i18n="navPricing">料金</a>
+                <a href="#contact" data-i18n="navContact">お問い合わせ</a>
+            </div>
+            <div class="nav-right">
+                <select class="language-dropdown" id="languageSelect" onchange="setLanguage(this.value)">
+                    <option value="en">🇺🇸 EN</option>
+                    <option value="ja">🇯🇵 JP</option>
+                </select>
+                <a href="#hero" class="btn-primary" data-i18n="downloadApp">ダウンロード</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== ヒーローセクション ===== -->
+    <section class="hero" id="hero">
+        <div class="hero-background"></div>
+        <div class="hero-inner container">
+
+            <!-- 左カラム -->
+            <div class="hero-text">
+                <h1 class="hero-title" data-i18n="heroTitle">知らない単語を、<br>その場で調べて、忘れない。</h1>
+                <p class="hero-subtitle" data-i18n="heroSubtitle">どの言語の単語も、意味・例文・語源までAIがまとめて表示。デッキに保存して、忘れるころにフラッシュカードで復習できます。</p>
+                <div class="hero-buttons">
+                    <a href="https://play.google.com/store/apps/details?id=com.backpacks.tango" target="_blank"
+                        class="btn-hero">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M3.18 23.76a2 2 0 0 0 2.07-.18l12.07-6.99-3.07-3.06-11.07 10.23z" />
+                            <path
+                                d="M.87 1.09A2 2 0 0 0 .5 2.19v19.62a2 2 0 0 0 .37 1.1L.97 23l10.99-10.99v-.26L.97 1z" />
+                            <path d="M20.78 10.6l-3.41-1.97-3.41 3.37 3.41 3.41 3.44-1.99a2 2 0 0 0 0-2.82z" />
+                            <path d="M3.18.24l12.07 6.99-3.07 3.06L.97 0z" />
+                        </svg>
+                        <span data-i18n="getOnGooglePlay">Google Playで入手</span>
+                    </a>
+                    <a href="https://apps.apple.com/us/app/tango-seach-and-stock/id6786331672" target="_blank"
+                        class="btn-hero">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z" />
+                        </svg>
+                        <span data-i18n="getOnAppStore">App Storeでダウンロード</span>
+                    </a>
+                </div>
+                <p class="hero-note" data-i18n="platformNote">Android・iOS 両対応</p>
+            </div>
+
+            <!-- 右カラム: アプリUIを忠実に再現したスマホモックアップ -->
+            <div class="hero-demo">
+                <div class="phone-frame"><div class="phone-notch"></div><div class="phone-screen">
+ <div class="dm-s on" id="dmHome"><div class="dm-top"><i class="dm-av"></i></div><div class="dm-center"><img src="../tango_logo.png" class="dm-logo" alt="Tango"><div class="dm-input" id="dmInput"><b class="dm-mag"></b><span id="dmTyped"></span><u id="dmCur">|</u><span id="dmPh" class="dm-ph"></span></div><div class="dm-tags"><span class="dm-tag" id="dmTag"></span><span class="dm-tag add">+ Tag</span></div></div></div>
+ <div class="dm-s" id="dmSearch"><div class="dm-bar"><span>&larr;</span><div class="dm-pill"><b class="dm-mag"></b><span id="dmQ"></span></div></div><div class="dm-tags l"><span class="dm-tag" id="dmTag2"></span></div><div class="dm-scroll" id="dmScroll"><div id="dmLoad"><i class="sk" style="width:55%"></i><i class="sk"></i><i class="sk" style="width:75%"></i></div><div id="dmRes" hidden></div></div></div>
+ <div class="dm-s" id="dmDecks"><h4 id="dmDecksT"></h4><div class="dm-deck" id="dmDeckCard"><i class="bar"></i><div><b id="dmDeckN"></b><small id="dmDeckW"></small><div class="dm-prog"><span id="dmProgT"></span><div><i></i></div></div></div></div></div>
+ <div class="dm-s" id="dmFlash"><div class="dm-fh"><span id="dmFN"></span><span>0 / 1</span></div><div class="dm-fc" id="dmFC"><div id="dmFront"><b id="dmFW"></b><small id="dmFP"></small><em id="dmFT"></em></div><div id="dmBack" hidden></div></div><div class="dm-rate" id="dmRate"><span></span><span></span><span id="dmGood"></span><span></span></div><p class="dm-next" id="dmNext"></p></div>
+ <div class="dm-nav"><span class="on"><b></b><em></em></span><span><b></b><em></em></span><span><b></b><em></em></span></div>
+</div></div>
+                <div class="phone-shadow"></div>
+            </div><!-- /.hero-demo -->
+
+        </div>
+    </section>
+
+    <!-- ===== 機能セクション ===== -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title" data-i18n="featuresTitle">Tangoでできること</h2>
+            <p class="section-subtitle" data-i18n="featuresSubtitle">調べるだけで終わらせない。記憶に残るまでを、1つのアプリで。</p>
+            <div class="features-grid">
+                <div class="feature-card"><div class="feature-pattern p1" data-n="01"></div><h3 data-i18n="feature1Title">60以上の言語に対応</h3><p data-i18n="feature1Desc">単語はもちろん、フレーズや文章も検索できます。言語や分野をタグで指定すれば、知りたい意味に絞り込めます。</p></div>
+                <div class="feature-card"><div class="feature-pattern p2" data-n="02"></div><h3 data-i18n="feature2Title">知りたいことが、1画面で</h3><p data-i18n="feature2Desc">複数の意味、読み、訳つきの例文、類義語・関連語、使い方のヒント、語源まで。類義語や関連語はタップしてそのまま検索できます。</p></div>
+                <div class="feature-card"><div class="feature-pattern p3" data-n="03"></div><h3 data-i18n="feature3Title">どのアプリからでも検索</h3><p data-i18n="feature3Desc">ブラウザなどで文字を選んで「Tangoで検索」。意味が通知に表示され、ワンタップでデッキに保存できます。</p></div>
+                <div class="feature-card"><div class="feature-pattern p4" data-n="04"></div><h3 data-i18n="feature4Title">スワイプで仕分け</h3><p data-i18n="feature4Desc">検索した単語の履歴を、カードをめくる感覚で整理。右にスワイプで追加、左でスキップ。覚えたい単語だけが残ります。</p></div>
+                <div class="feature-card"><div class="feature-pattern p5" data-n="05"></div><h3 data-i18n="feature5Title">テンポよく回せるフラッシュカード</h3><p data-i18n="feature5Desc">タップでめくって、スワイプか4段階で評価。ひとつ前に戻せて、発音の読み上げにも対応。意味から単語を答えるモードはプレミアムで使えます。</p></div>
+                <div class="feature-card"><div class="feature-pattern p6" data-n="06"></div><h3 data-i18n="feature6Title">忘れる前に復習</h3><p data-i18n="feature6Desc">評価に応じて次の復習日を自動で調整。デッキごとに曜日と時間を決められます。通知は1日1通まで。その日にもう学習していれば届きません。</p></div>
+                <div class="feature-card"><div class="feature-pattern p7" data-n="07"></div><h3 data-i18n="feature7Title">連続記録と目標を、静かに</h3><p data-i18n="feature7Desc">学習した日はカレンダーに残ります。1日の目標を決めると、連続日数が伸びていきます。3・7・30・100日目にひとことだけお知らせ。紙吹雪も音もなく、設定ひとつで非表示にもできます。</p></div>
+                <div class="feature-card"><div class="feature-pattern p8" data-n="08"></div><h3 data-i18n="feature8Title">デッキを自分好みに</h3><p data-i18n="feature8Desc">フォルダや色で整理でき、単語の移動も自由。CSVファイルから最大1,000語をまとめて取り込めます。</p></div>
+                <div class="feature-card"><div class="feature-pattern p9" data-n="09"></div><h3 data-i18n="feature9Title">聞いて覚える</h3><p data-i18n="feature9Desc">単語も例文も、ボタンひとつで読み上げ。検索するたびに自動で再生する設定もあります。</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ショーケース ===== -->
+    <section class="showcase" id="showcase"><div class="container">
+        <h2 class="section-title" data-i18n="scTitle">アプリの中身をのぞく</h2><p class="section-subtitle" data-i18n="scSubtitle">調べる、残す、思い出す。そのための機能を紹介します。</p>
+        <div class="sc-grid">
+        <div class="sc-panel"><div class="sc-stage s-a">
+            <div class="ui ui-detail"><div class="d-word"><b>escalera</b><small>/es.ka.ˈle.ɾa/</small></div>
+              <div class="d-box b-amb"><b data-i18n="uiHintL">使い方のヒント</b><span data-i18n="uiHint">日常会話では「はしご」の意味でも使われます。</span></div>
+              <div class="d-box b-pur"><b data-i18n="uiEtyL">語源</b><span data-i18n="uiEty">ラテン語の scalaria（scala「はしご」）に由来します。</span></div>
+              <div class="d-box b-grn"><b data-i18n="uiSynL">類義語</b><i>escalinata</i><i>escaleras</i></div>
+              <div class="d-box b-blu"><b data-i18n="uiRelL">関連語</b><i>peldaño</i><i>barandilla</i><i>ascensor</i></div></div>
+            </div><h3 data-i18n="sc1Title">意味だけで終わらない</h3><p data-i18n="sc1Desc">類義語や関連語をタップすれば、そのまま次の検索へ。使い方のヒントや語源が、覚えるときの手がかりになります。</p></div>
+        <div class="sc-panel"><div class="sc-stage s-b">
+            <div class="ui ui-sel"><span data-i18n="uiSelPre">Take the</span> <mark>escalera</mark> <span data-i18n="uiSelPost">to the third floor.</span><div class="menu" data-i18n="uiSelMenu">Tangoで検索</div></div>
+            <div class="ui ui-notif"><small>Tango</small><b>escalera</b><span data-i18n="uiNotif">建物の階と階をつなぐ、段になった通路。</span><button data-i18n="uiNotifBtn">マイ単語帳に追加</button></div>
+            </div><h3 data-i18n="sc2Title">選ぶだけで、検索から保存まで</h3><p data-i18n="sc2Desc">どのアプリでも、単語を選んで「Tangoで検索」。結果は通知で届き、ボタンひとつで保存できます。</p></div>
+        <div class="sc-panel"><div class="sc-stage s-c">
+            <div class="flip" id="flip"><div class="flip-in">
+              <div class="face front"><b>escalera</b><small>/es.ka.ˈle.ɾa/</small><em data-i18n="flipTap">タップでめくる</em></div>
+              <div class="face back"><span data-i18n="flipDef">建物の階と階をつなぐ、段になった通路。</span><i>La escalera está a la derecha.</i><i class="tr" data-i18n="flipTr">階段は右側にあります。</i></div></div></div>
+            <div class="ui-rate"><span data-i18n="rate1">忘れた</span><span data-i18n="rate2">難しい</span><span data-i18n="rate3">覚えた</span><span data-i18n="rate4">簡単</span></div>
+            </div><h3 data-i18n="sc3Title">めくって、評価するだけ</h3><p data-i18n="sc3Desc">カードをタップしてみてください。覚えていたかを選ぶと、次の復習日が自動で決まります。</p></div>
+        <div class="sc-panel"><div class="sc-stage s-d">
+            <svg viewBox="0 0 360 200" class="curve" role="img"><line x1="20" y1="185" x2="345" y2="185" stroke="#B8C2CC"/><line x1="20" y1="10" x2="20" y2="185" stroke="#B8C2CC"/>
+              <path d="M20 20 C70 140 150 172 340 182" fill="none" stroke="#B8C2CC" stroke-width="3" stroke-dasharray="6 6"/>
+              <path d="M20 20 Q50 80 90 96 L90 20 Q130 55 170 68 L170 20 Q220 42 270 50 L270 20 Q300 32 340 38" fill="none" stroke="#14606B" stroke-width="3.5"/>
+              <circle cx="90" cy="20" r="6" fill="#E46048"/><circle cx="170" cy="20" r="6" fill="#E46048"/><circle cx="270" cy="20" r="6" fill="#E46048"/></svg>
+            <div class="legend"><span><i style="background:#B8C2CC"></i><em data-i18n="curveA">復習しない場合</em></span><span><i style="background:#14606B"></i><em data-i18n="curveB">Tangoで復習</em></span></div>
+            </div><h3 data-i18n="sc4Title">記憶のしくみに合わせて</h3><p data-i18n="sc4Desc">記憶は、はじめは早く、だんだんゆっくり薄れていきます。Tangoは忘れる直前に復習を出すので、間隔は少しずつ広がっていきます。</p></div>
+        </div></div>
+    </section>
+
+    <!-- ===== 使い方（図解） ===== -->
+    <section class="how-it-works" id="how-it-works"><div class="container">
+        <h2 class="section-title" data-i18n="howTitle">検索から記憶まで</h2><p class="section-subtitle" data-i18n="howSubtitle">この流れを繰り返すだけです。</p>
+        <div class="flow">
+            <div class="flow-item"><div class="fn fn1">1</div><h3 data-i18n="step1Title">検索</h3><p data-i18n="step1Desc">知りたい単語や文を入力。ほかのアプリから送ることもできます。結果は見つかったところから順に表示されます。</p></div>
+            <div class="flow-item"><div class="fn fn2">2</div><h3 data-i18n="step2Title">保存</h3><p data-i18n="step2Desc">ワンタップでデッキに追加します。</p></div>
+            <div class="flow-item"><div class="fn fn3">3</div><h3 data-i18n="step3Title">復習</h3><p data-i18n="step3Desc">カードをめくって、覚えていたかを評価します。</p></div>
+            <div class="flow-item"><div class="fn fn4">4</div><h3 data-i18n="step4Title">定着</h3><p data-i18n="step4Desc">ちょうどよいタイミングで復習が届き、少しずつ自分の言葉になります。</p></div>
+        </div></div>
+    </section>
+
+    <!-- ===== デッキストア ===== -->
+    <section class="community" id="community"><div class="container"><div class="community-inner">
+        <div class="community-text">
+            <h2 class="section-title left-align" data-i18n="communityTitle">デッキストア</h2>
+            <p class="section-subtitle left-align" data-i18n="communitySubtitle">ほかの人が作ったデッキで、すぐに学習。</p>
+            <p class="community-desc" data-i18n="communityDesc">カテゴリやキーワードでデッキを探して、ダウンロードするだけ。自分のデッキを公開することもできます。</p>
+            <ul class="store-list"><li data-i18n="stb1">レビューと評価で選べる</li><li data-i18n="stb2">作者ページでデッキをまとめてチェック</li><li data-i18n="stb3">作者が更新するとバッジでお知らせ</li><li data-i18n="stb4">リンクでデッキを共有</li><li data-i18n="stb5">単語一覧から数タップで公開。タイトル・説明・カテゴリ・タグは自動で入力</li><li data-i18n="stb6">追加した人の数・評価・直近7日の伸びを、作者が確認できる</li></ul>
+            <p class="community-note" data-i18n="communityNote">200語を超えるデッキのダウンロードにはプレミアムが必要です。</p>
+        </div>
+        <div class="community-visual">
+            <div class="deck-card deck-card-1"><i class="dia"></i><span data-i18n="deckN1">JLPT N3 単語</span><small data-i18n="deckM1">420語</small><em>★ 4.8</em></div>
+            <div class="deck-card deck-card-2"><i class="dia"></i><span data-i18n="deckN2">ビジネススペイン語</span><small data-i18n="deckM2">280語</small><em data-i18n="deckUpd">更新あり</em></div>
+            <div class="deck-card deck-card-3"><i class="dia"></i><span data-i18n="deckN3">医学英単語</span><small data-i18n="deckM3">350語</small><em>★ 4.6</em></div>
+        </div></div></div>
+    </section>
+
+    <!-- ===== 料金 ===== -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <h2 class="section-title" data-i18n="pricingTitle">シンプルな料金プラン</h2>
+            <p class="section-subtitle" data-i18n="pricingSubtitle">無料で始めて、必要なときに切り替え</p>
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3 data-i18n="planFree">無料プラン</h3>
+                    </div>
+                    <div class="price"><span class="price-currency">$</span><span class="price-amount">0</span></div>
+                    <ul class="pricing-features">
+                        <li><i class="dia"></i><span data-i18n="freeFeat1">AI検索 10回分のストック（30分ごとに1回復）</span></li>
+                        <li><i class="dia"></i><span data-i18n="freeFeat2">デッキは5つまで</span></li>
+                        <li><i class="dia"></i><span data-i18n="freeFeat3">1デッキ100語まで</span></li>
+                        <li><i class="dia"></i><span data-i18n="freeFeat4">履歴は直近50件</span></li>
+                        <li><i class="dia"></i><span data-i18n="freeFeat5">フラッシュカードと復習通知</span></li>
+                    </ul>
+                    <a href="#hero" class="btn-outline" data-i18n="downloadApp">ダウンロード</a>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="badge" data-i18n="recommended">おすすめ</div>
+                    <div class="pricing-header">
+                        <h3 data-i18n="planPremium">プレミアム</h3>
+                    </div>
+                    <div class="billing-toggle" id="billingToggle">
+                        <button type="button" class="billing-toggle-btn active" data-billing="monthly" data-i18n="billingMonthly">月払い</button>
+                        <button type="button" class="billing-toggle-btn" data-billing="annual" data-i18n="billingAnnual">年払い</button>
+                    </div>
+                    <div class="price" id="premiumPrice">
+                        <span class="price-currency" id="priceCurrency">¥</span>
+                        <span class="price-amount" id="priceAmount">600</span>
+                        <span class="price-period" id="pricePeriod">/month</span>
+                    </div>
+                    <p class="price-annual-note" id="priceAnnualNote"></p>
+                    <p class="price-regional-note" id="regionalNote" data-i18n="pricingRegionalNote"></p>
+                    <ul class="pricing-features">
+                        <li><i class="dia"></i><span data-i18n="premFeat1">AI検索が無制限</span></li>
+                        <li><i class="dia"></i><span data-i18n="premFeat2">デッキ数が無制限</span></li>
+                        <li><i class="dia"></i><span data-i18n="premFeat3">1デッキ1,000語まで</span></li>
+                        <li><i class="dia"></i><span data-i18n="premFeat4">履歴が無制限</span></li>
+                        <li><i class="dia"></i><span data-i18n="premFeat5">意味フラッシュカードと豆知識</span></li>
+                    </ul>
+                    <a href="#hero" class="btn-primary-white" data-i18n="downloadApp">ダウンロード</a>
+                </div>
+            </div>
+            <p class="pricing-note" data-i18n="pricingNote">プレミアムでAI検索無制限・デッキ無制限・検索履歴無制限になります。</p>
+        </div>
+    </section>
+
+    <!-- ===== よくある質問 ===== -->
+    <section class="faq" id="faq"><div class="container">
+        <h2 class="section-title" data-i18n="faqTitle">よくある質問</h2>
+        <div class="faq-list">
+            <details class="faq-item"><summary data-i18n="faq1Q">無料で使えますか？</summary><p data-i18n="faq1A">はい。無料プランでは、AI検索（10回分のストックが30分ごとに1回復）、5つまでのデッキ、フラッシュカードと復習通知が使えます。プレミアムでは、検索とデッキ数の上限がなくなります。</p></details>
+            <details class="faq-item"><summary data-i18n="faq2Q">どの言語で検索できますか？</summary><p data-i18n="faq2A">60以上の言語に対応しています。「stairs in Spanish」や「みかん 英語」のように、1回の検索で言語を混ぜることもできます。</p></details>
+            <details class="faq-item"><summary data-i18n="faq3Q">プレミアムの解約方法は？</summary><p data-i18n="faq3A">Google Playの「定期購入」→ Tango から、またはiPhoneの「設定」→ 自分の名前 →「サブスクリプション」→ Tango から、いつでも解約できます。現在の請求期間が終わるまで、プレミアムは使えます。</p></details>
+            <details class="faq-item"><summary data-i18n="faq4Q">通知がたくさん届きませんか？</summary><p data-i18n="faq4A">いいえ。通知は1日1通までで、その日にすでに学習していれば届きません。通知設定で、種類ごとのオン・オフや、おやすみ時間帯を決められます。</p></details>
+            <details class="faq-item"><summary data-i18n="faq5Q">アカウントとデータを削除できますか？</summary><p data-i18n="faq5A">はい。アプリの「設定 → アカウント → アカウントを削除」から行えます。データは30日以内に削除され、有効なサブスクリプションもキャンセルされます。</p></details>
+            <details class="faq-item"><summary data-i18n="faq6Q">作ったデッキを共有できますか？</summary><p data-i18n="faq6A">はい。デッキストアに公開するか、リンクで共有できます。ストアからダウンロードした語を含むデッキは、自分で追加した語が30%以上あれば公開できます。</p></details>
+        </div>
+    </div></section>
+
+    <!-- ===== お問い合わせ ===== -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title" data-i18n="contactTitle">お問い合わせ</h2>
+            <div class="contact-info">
+                <p>
+                    <strong data-i18n="contactEmail">メール：</strong>
+                    <a href="mailto:support@tommy-tech.net">support@tommy-tech.net</a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== フッター ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="../tango_logo.png" alt="Tango" class="footer-logo-img">
+                    <p data-i18n="footerTagline">検索して、学んで、忘れない。</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4 data-i18n="footerProduct">プロダクト</h4>
+                        <a href="#features" data-i18n="navFeatures">機能</a>
+                        <a href="#how-it-works" data-i18n="navHowItWorks">使い方</a>
+                        <a href="#pricing" data-i18n="navPricing">料金</a>
+                        <a href="#faq" data-i18n="navFAQ">よくある質問</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4 data-i18n="footerLegal">法的情報</h4>
+                        <a href="../commerce.html" data-i18n="commerceLink">特定商取引法に基づく表記</a>
+                        <a href="../terms.html" data-i18n="termsLink">利用規約</a>
+                        <a href="../privacy.html" data-i18n="privacyLink">プライバシーポリシー</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4 data-i18n="footerDownload">ダウンロード</h4>
+                        <a href="https://play.google.com/store/apps/details?id=com.backpacks.tango" target="_blank"
+                            data-i18n="googlePlay">Google Play</a>
+                        <a href="https://apps.apple.com/us/app/tango-seach-and-stock/id6786331672" target="_blank"
+                            data-i18n="appStore">App Store</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© <span id="currentYear"></span> Tango. <span data-i18n="footerRights">All rights reserved.</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../translations.js"></script>
+    <script src="../script.js"></script>
+</body>
+
+</html>
