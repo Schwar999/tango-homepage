@@ -117,11 +117,11 @@ const DEMO = {
   en: { typed:'stairs', tag:'Spanish', ph:'Enter a word', word:'escalera', read:'/es.ka.ˈle.ɾa/', pos:'noun (f.)', def:'A set of steps connecting the floors of a building.',
     hintL:'Usage hint', hint:'Also means "ladder" in everyday Spanish.', etyL:'Etymology', ety:'From Latin scalaria, from scala "ladder".', synL:'Synonyms', syn:['escalinata'], relL:'Related words', rel:['peldaño','barandilla','ascensor'],
     exL:'Examples', ex:'La escalera está a la derecha.', tr:'The stairs are on the right.', sel:'Select a deck:', deck:'My Vocabulary', add:'+ Add to Deck', added:'Added to deck',
-    nav:['Search','Decks','History'], decks:'Decks', prog:"Today's Progress 0/1", words:'1 word', flip:'Tap to flip', rate:['Forgot','Hard','Good','Easy'], next:'Next review: tomorrow' },
+    nav:['Search','Decks','History'], stT:'Study streak', stCL:'Current streak', stLL:'Longest streak', stU:'days', stGL:"Today's goal", miniW:'mañana', miniR:'/maˈɲa.na/', miniC:'1 / 3', decks:'Decks', prog:"Today's Progress 0/1", words:'1 word', flip:'Tap to flip', rate:['Forgot','Hard','Good','Easy'], next:'Next review: tomorrow' },
   ja: { typed:'階段', tag:'スペイン語', ph:'単語を入力', word:'escalera', read:'/es.ka.ˈle.ɾa/', pos:'名詞（女性）', def:'建物の階と階をつなぐ、段になった通路。',
     hintL:'使い方のヒント', hint:'日常会話では「はしご」の意味でも使われます。', etyL:'語源', ety:'ラテン語の scalaria（scala「はしご」）に由来します。', synL:'類義語', syn:['escalinata'], relL:'関連語', rel:['peldaño','barandilla','ascensor'],
     exL:'例文', ex:'La escalera está a la derecha.', tr:'階段は右側にあります。', sel:'デッキを選択:', deck:'マイ単語帳', add:'+ デッキに追加', added:'デッキに追加しました',
-    nav:['検索','デッキ','履歴'], decks:'デッキ', prog:'今日の進捗 0/1', words:'1語', flip:'タップでめくる', rate:['忘れた','難しい','覚えた','簡単'], next:'次回の復習: 明日' }
+    nav:['検索','デッキ','履歴'], stT:'連続学習', stCL:'現在の連続', stLL:'最長', stU:'日', stGL:'今日の目標', miniW:'mañana', miniR:'/maˈɲa.na/', miniC:'1 / 3', decks:'デッキ', prog:'今日の進捗 0/1', words:'1語', flip:'タップでめくる', rate:['忘れた','難しい','覚えた','簡単'], next:'次回の復習: 明日' }
 };
 const $d = id => document.getElementById(id);
 let demoT = [];
@@ -147,6 +147,9 @@ function dmBuild(d) {
     <div class="r-box" style="background:#E3F2FD;border-color:#90CAF9;color:#0D47A1"><b>${d.relL}</b>${chips(d.rel)}</div>
     <div class="r-ex">${d.ex}<small>${d.tr}</small></div></div>
     <div class="r-deck"><small>${d.sel}</small><div class="r-sel"><span>${d.deck}</span><span>▾</span></div><span class="r-btn" id="dmAdd">${d.add}</span></div>`;
+  $d('dmStT').textContent = d.stT; $d('dmStCL').textContent = d.stCL; $d('dmStLL').textContent = d.stLL; $d('dmStGL').textContent = d.stGL;
+  document.querySelectorAll('.dmStU').forEach(e => e.textContent = d.stU);
+  $d('dmMiniN').textContent = d.deck + '  ' + d.miniC; $d('dmMiniW').textContent = d.miniW; $d('dmMiniR').textContent = d.miniR; $d('dmMiniT').textContent = d.flip;
   $d('dmDecksT').textContent = d.decks; $d('dmDeckN').textContent = d.deck; $d('dmDeckW').textContent = d.words; $d('dmProgT').textContent = d.prog;
   $d('dmFN').textContent = d.deck; $d('dmFW').textContent = d.word; $d('dmFP').textContent = d.read; $d('dmFT').textContent = d.flip;
   $d('dmBack').innerHTML = `<span>${d.def}</span><i style="font-style:italic">${d.ex}</i><small>${d.tr}</small>`;
@@ -171,7 +174,7 @@ function runDemo() {
   at(t, () => $d('dmAdd').classList.add('press')); t += 450;
   at(t, () => { const b = $d('dmAdd'); b.classList.add('done'); b.textContent = '✓ ' + d.added; }); t += 1600;
   at(t, () => dmShow('dmDecks')); t += 900;
-  at(t, () => document.querySelector('.dm-prog i').style.width = '0'); t += 1100;
+  at(t, () => document.querySelector('.dm-prog i').style.width = '0'); t += 1900;
   at(t, () => $d('dmDeckCard').classList.add('press')); t += 450;
   at(t, () => dmShow('dmFlash')); t += 1500;
   at(t, () => { $d('dmFront').hidden = true; $d('dmBack').hidden = false; }); t += 2600;
