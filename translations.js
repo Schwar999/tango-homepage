@@ -376,19 +376,19 @@ Object.assign(TRANSLATIONS.en, {
   heroTitle: "Search any word.<br>Remember it for good.",
   heroSubtitle: "Look up words in any language, save them to a deck, and review them with flashcards just before you forget.",
   featuresTitle: "What Tango can do", featuresSubtitle: "From a quick lookup to long-term memory, all in one app.",
-  feature1Title: "Any language, any length", feature1Desc: "Search words, phrases and whole sentences in 60+ languages. Add tags like a language or a field to narrow down the meaning.",
+  feature1Title: "Look up anything, in any language", feature1Desc: "Words, phrases, even whole sentences, in 60+ languages. Mix languages, like \"stairs in Spanish\", and still land on the meaning you need.",
   feature2Title: "Everything on one screen", feature2Desc: "Multiple meanings, readings, translated examples, synonyms, related words, usage hints and etymology. Tap any synonym or related word to search it next.",
   feature3Title: "Search from any app", feature3Desc: "Select text in your browser or any app and choose Search in Tango. The result arrives as a notification, and one tap saves it to your deck.",
-  feature4Title: "Swipe to sort", feature4Desc: "Go through your search history card by card. Swipe right to add a word, left to skip. Only the words you want to learn remain.",
+  feature4Title: "Keep only the words you want", feature4Desc: "Go through your search history card by card. Swipe right to add a word, left to skip.",
   feature5Title: "Flashcards that move fast", feature5Desc: "Tap to flip, then swipe or choose from four ratings. Undo the last card, hear pronunciation, or flip the quiz with Meaning Flashcards (Premium).",
   feature6Title: "Review before you forget", feature6Desc: "Each rating sets the next review date automatically. Pick days and times per deck. Tango sends at most one reminder a day, and none on days you've already studied.",
   feature7Title: "Streaks and goals, kept quiet", feature7Desc: "A calendar marks the days you studied. Set a daily goal and your streak grows with it. 3, 7, 30 and 100 days each get one short note. No confetti, and one setting hides it all.",
-  feature8Title: "Your decks, your way", feature8Desc: "Organize with folders and colors, and move words freely. Import up to 1,000 words at once from a CSV file.",
+  feature8Title: "Organize decks your way", feature8Desc: "Sort with folders and colors, move words freely, and bring in up to 1,000 words at once from a CSV file.",
   scTitle: "What Tango can do", scSubtitle: "From a quick lookup to long-term memory, all in one app.",
   sc1Title: "More than a definition", sc1Desc: "Synonyms and related words are one tap from a new search. Usage hints and etymology give each word something to hold on to.",
   sc2Title: "Select. Search. Save.", sc2Desc: "Highlight a word in any app and pick Search in Tango. The result arrives as a notification with a button to save it.",
   sc3Title: "Tap to flip, tap to rate", sc3Desc: "Try the card. Rate how well you knew it, and Tango sets the next review for you.",
-  sc4Title: "Built around how memory works", sc4Desc: "Memory fades fast at first, then slowly. Tango brings each word back just before you'd forget it, so the gaps keep growing.",
+  sc4Title: "Reviews arrive just before you forget", sc4Desc: "Memory fades fast at first, then slowly. Tango reminds you right before a word slips away, so you remember it a little longer each time.",
   curveA: "Without review", curveB: "With Tango",
   uiHintL: "Usage hint", uiHint: "Also means \"ladder\" in everyday Spanish.", uiEtyL: "Etymology", uiEty: "From Latin scalaria, from scala \"ladder\".", uiSynL: "Synonyms", uiRelL: "Related words",
   uiSelPre: "Take the", uiSelPost: "to the third floor.", uiSelMenu: "Search in Tango", uiNotif: "A set of steps connecting the floors of a building.", uiNotifBtn: "Add to My Vocabulary",
@@ -411,19 +411,19 @@ Object.assign(TRANSLATIONS.ja, {
   heroTitle: "気になった単語を、<br>調べて、残して、忘れない。",
   heroSubtitle: "どの言語の単語でも、意味・例文・語源までAIがまとめて表示。デッキに保存しておけば、忘れかけたころにフラッシュカードで復習できます。",
   featuresTitle: "Tangoでできること", featuresSubtitle: "調べるだけで終わらせない。覚えるところまで、ひとつのアプリで。",
-  feature1Title: "60以上の言語に対応", feature1Desc: "単語はもちろん、フレーズや文章も検索できます。言語や分野をタグで添えれば、知りたい意味にぐっと近づきます。",
+  feature1Title: "言語を気にせず、調べられる", feature1Desc: "単語はもちろん、フレーズや文章まで。「stairs in Spanish」のように言語を混ぜても、知りたい意味にたどり着けます。",
   feature2Title: "知りたいことが、1画面にそろう", feature2Desc: "複数の意味、読み、訳つきの例文、類義語、関連語、使い方のヒント、語源まで。類義語や関連語は、タップするとそのまま次の検索に進めます。",
   feature3Title: "どのアプリからでも検索", feature3Desc: "ブラウザなどで言葉を選んで「Tangoで検索」。意味が通知で届き、ワンタップでデッキに保存できます。",
-  feature4Title: "スワイプで仕分け", feature4Desc: "検索した単語の履歴を、カードをめくる感覚で整理。右にスワイプで追加、左でスキップ。覚えたい単語だけが残ります。",
+  feature4Title: "覚えたい単語だけ、サッと選べる", feature4Desc: "調べた単語の履歴を、カードをめくる感覚で仕分け。右にスワイプで追加、左でスキップ。",
   feature5Title: "サクサク回せるフラッシュカード", feature5Desc: "タップでめくって、スワイプか4段階で評価。ひとつ前に戻すことも、発音を聞くこともできます。意味から単語を答える「意味フラッシュカード」はプレミアムで使えます。",
   feature6Title: "忘れる前に復習", feature6Desc: "評価に合わせて、次の復習日を自動で調整。曜日と時間はデッキごとに決められます。通知は1日1通まで、その日にもう学習していれば届きません。",
   feature7Title: "連続記録と目標を、静かに", feature7Desc: "学習した日はカレンダーに残ります。1日の目標を決めると、連続日数が少しずつ伸びていきます。3・7・30・100日目にはひとことだけお知らせ。紙吹雪も音もなく、設定でいつでも非表示にできます。",
-  feature8Title: "デッキを、自分好みに", feature8Desc: "フォルダや色で整理して、単語の移動も自由自在。CSVから最大1,000語まで、まとめて取り込めます。",
+  feature8Title: "単語帳を、使いやすい形に", feature8Desc: "フォルダや色で整理して、単語の移動も自由自在。CSVファイルから、最大1,000語までまとめて取り込めます。",
   scTitle: "Tangoでできること", scSubtitle: "調べる、残す、思い出す。ひとつのアプリで、ここまで。",
   sc1Title: "意味だけで終わらない", sc1Desc: "類義語や関連語をタップすれば、そのまま次の検索へ。使い方のヒントや語源が、覚えるときの手がかりになります。",
   sc2Title: "選ぶだけで、検索から保存まで", sc2Desc: "どのアプリでも、単語を選んで「Tangoで検索」。結果は通知で届き、ボタンひとつで保存できます。",
   sc3Title: "めくって、評価するだけ", sc3Desc: "カードをタップして、試してみてください。どれくらい覚えていたかを選ぶと、次の復習日が自動で決まります。",
-  sc4Title: "記憶のしくみに合わせて", sc4Desc: "記憶は、最初は急に、だんだんゆるやかに薄れていきます。Tangoは忘れる直前に復習を出すので、間隔が少しずつ広がっていきます。",
+  sc4Title: "忘れかけたころに、復習が届く", sc4Desc: "記憶は、最初は急に、だんだんゆるやかに薄れていきます。Tangoは忘れる直前に復習をお知らせするので、覚えていられる期間が少しずつ長くなります。",
   curveA: "復習しない場合", curveB: "Tangoで復習",
   uiHintL: "使い方のヒント", uiHint: "日常会話では「はしご」の意味でも使われます。", uiEtyL: "語源", uiEty: "ラテン語の scalaria（scala「はしご」）に由来します。", uiSynL: "類義語", uiRelL: "関連語",
   uiSelPre: "Take the", uiSelPost: "to the third floor.", uiSelMenu: "Tangoで検索", uiNotif: "建物の階と階をつなぐ、段になった通路。", uiNotifBtn: "マイ単語帳に追加",
@@ -444,11 +444,11 @@ Object.assign(TRANSLATIONS.ja, {
 });
 
 Object.assign(TRANSLATIONS.en, {
-  feature9Title: "Hear it spoken",
-  feature9Desc: "Listen to any word or example sentence with one tap. Turn on auto-play to hear each result as soon as you search."
+  feature9Title: "Hear every word",
+  feature9Desc: "Tap to hear any word or example sentence. Turn on auto-play to hear each result as soon as you search."
 });
 Object.assign(TRANSLATIONS.ja, {
-  feature9Title: "耳でも覚える",
+  feature9Title: "発音も、その場で耳で確認",
   feature9Desc: "単語も例文も、ボタンひとつで読み上げ。検索するたびに自動で再生する設定もあります。"
 });
 
@@ -533,8 +533,8 @@ Object.assign(TRANSLATIONS.en, {
   hl2D: "Save from any app, with the meaning already filled in.",
   hl3T: "Reviews at the right time",
   hl3D: "Spaced repetition, with at most one gentle reminder a day.",
-  moreTitle: "And a few more things",
-  moreSubtitle: "Small details that make daily study easier.",
+  moreTitle: "Study gets easier",
+  moreSubtitle: "Little things you'll notice every day.",
   ctaTitle: "Look up your first word today.",
   ctaSub: "Free to start on Android and iOS."
 });
@@ -546,8 +546,8 @@ Object.assign(TRANSLATIONS.ja, {
   hl2D: "どのアプリからでも。意味は自動で入ります。",
   hl3T: "忘れる前に復習",
   hl3D: "間隔をあけた復習で定着。通知は1日1通まで。",
-  moreTitle: "ほかにも、こんな工夫を",
-  moreSubtitle: "毎日の学習を、ちょっとラクにする機能です。",
+  moreTitle: "毎日の学習が、もっとラクに",
+  moreSubtitle: "こんなとき、うれしい機能です。",
   ctaTitle: "最初の1語を、調べてみませんか。",
   ctaSub: "AndroidとiOSで、無料で始められます。"
 });
