@@ -36,7 +36,8 @@ const plain = (s) => String(s).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').re
 
 function headBlock(m) {
   const t = T[m.lang];
-  const faq = [1, 2, 3, 4, 5, 6].map((i) => ({
+  const faqCount = Object.keys(t).filter((k) => /^faq\d+Q$/.test(k)).length;
+  const faq = Array.from({ length: faqCount }, (_, k) => k + 1).map((i) => ({
     '@type': 'Question',
     name: plain(t['faq' + i + 'Q']),
     acceptedAnswer: { '@type': 'Answer', text: plain(t['faq' + i + 'A']) },

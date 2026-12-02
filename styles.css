@@ -1094,3 +1094,35 @@ section+section{border-top:1px solid rgba(27,47,69,.08)}
 .faq-item summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .faq-item p{padding:0 44px 22px 0;color:var(--text-light);line-height:1.8;font-size:15px}
 .contact{border-top:1px solid var(--border)}
+
+/* ===== ショーケース（連続記録・通知・公開） ===== */
+.s-e{background:#E9F2E5!important}.s-f{background:#ECE8F5!important}.s-g{background:#E4EFF7!important}
+.ui-streak .st-top{display:flex;align-items:baseline;gap:6px}
+.ui-streak .st-num{font-size:44px;font-weight:800;line-height:1;color:var(--crimson)}
+.ui-streak .st-unit{font-size:14px;font-weight:600}
+.ui-streak .st-lab{margin-left:auto;font-size:11px;font-weight:700;color:#757575}
+.ui-streak .st-best{font-size:12px;color:#757575;margin:2px 0 12px}
+.ui-streak .st-goal{display:flex;justify-content:space-between;font-size:12px;font-weight:600}
+.ui-streak .st-bar{height:6px;margin-top:6px;border-radius:3px;background:#E0E0E0;overflow:hidden}
+.ui-streak .st-bar i{display:block;width:70%;height:100%;border-radius:3px;background:var(--coral)}
+.ui-rows{padding-top:4px;padding-bottom:4px}
+.ui-rows .row{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #EEEEEE;font-size:13px}
+.ui-rows .row:first-child{border-top:0}
+.ui-rows .row span:first-child{flex:1}
+.ui-rows .tm{flex:none;color:#757575;font-size:12px}
+.ui-rows .tg{flex:none;position:relative;width:34px;height:20px;border-radius:10px;background:#B0BEC5}
+.ui-rows .tg::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff}
+.ui-rows .tg.on{background:var(--teal)}.ui-rows .tg.on::after{left:16px}
+.ui-deckstat .ds-head{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:700}
+.ui-deckstat .ds-head em{font-style:normal;font-size:12px;color:var(--coral)}
+.ui-deckstat .ds-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;text-align:center}
+.ui-deckstat .ds-grid b{display:block;font-size:20px;color:var(--crimson)}
+.ui-deckstat .ds-grid span{font-size:11px;color:#757575}
+
+/* ===== 最近のアップデート ===== */
+.updates{background:var(--bg)}
+.upd-list{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 56px;max-width:980px;margin:0 auto}
+.upd-list li{position:relative;padding:22px 0 22px 28px;border-top:1px solid var(--border)}
+.upd-list li::before{content:'';position:absolute;left:4px;top:31px;width:9px;height:9px;background:var(--coral);transform:rotate(45deg)}
+.upd-list h3{font-size:18px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.upd-list p{font-size:15px;line-height:1.75;color:var(--text-light)}
