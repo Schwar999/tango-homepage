@@ -1,29 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://tommy-tech.net/</loc>
+    <loc>https://schwar999.github.io/tango-homepage/</loc>
     <lastmod>2026-12-02</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tommy-tech.net/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://tommy-tech.net/ja/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tommy-tech.net/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://schwar999.github.io/tango-homepage/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://schwar999.github.io/tango-homepage/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://schwar999.github.io/tango-homepage/"/>
   </url>
   <url>
-    <loc>https://tommy-tech.net/ja/</loc>
+    <loc>https://schwar999.github.io/tango-homepage/ja/</loc>
     <lastmod>2026-12-02</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tommy-tech.net/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://tommy-tech.net/ja/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tommy-tech.net/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://schwar999.github.io/tango-homepage/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://schwar999.github.io/tango-homepage/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://schwar999.github.io/tango-homepage/"/>
   </url>
   <url>
-    <loc>https://tommy-tech.net/commerce.html</loc>
-    <lastmod>2026-12-02</lastmod>
-  </url>
-  <url>
-    <loc>https://tommy-tech.net/terms.html</loc>
+    <loc>https://schwar999.github.io/tango-homepage/commerce.html</loc>
     <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://tommy-tech.net/privacy.html</loc>
+    <loc>https://schwar999.github.io/tango-homepage/terms.html</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://schwar999.github.io/tango-homepage/privacy.html</loc>
     <lastmod>2026-12-02</lastmod>
   </url>
 </urlset>

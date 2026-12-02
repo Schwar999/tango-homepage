@@ -11,7 +11,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SITE = 'https://tommy-tech.net';
+const SITE = 'https://schwar999.github.io/tango-homepage'; // 公開アドレス（独自ドメインにしたら、ここを変えて、再実行する）
 
 const ctx = {};
 vm.createContext(ctx);
