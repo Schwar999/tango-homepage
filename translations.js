@@ -17,7 +17,7 @@ const TRANSLATIONS = {
         heroSubtitle: "Type a word — or try <em>\"stairs in Spanish\"</em> — and Tango instantly builds a flashcard with definitions, pronunciation, and examples.",
         getOnGooglePlay: "Get it on Google Play",
         getOnAppStore: "Download on the App Store",
-        platformNote: "Available for Android &amp; iOS",
+        platformNote: "Free to start · Android &amp; iOS · 60+ languages",
         demoAdditionalInfo: "Additional Info",
 
         // ===== 機能セクション =====
@@ -201,7 +201,7 @@ const TRANSLATIONS = {
         heroSubtitle: "「階段 スペイン語」のように入力するだけで、AIが単語を調べてフラッシュカードに変換。検索しながら自然と単語帳が育ちます。",
         getOnGooglePlay: "Google Playで入手",
         getOnAppStore: "App Storeでダウンロード",
-        platformNote: "AndroidとiOSで使えます",
+        platformNote: "無料で始められます ・ AndroidとiOS ・ 60以上の言語",
         demoAdditionalInfo: "追加情報",
 
         // ===== 機能セクション =====
@@ -384,7 +384,7 @@ Object.assign(TRANSLATIONS.en, {
   feature6Title: "Review before you forget", feature6Desc: "Each rating sets the next review date automatically. Pick days and times per deck. Tango sends at most one reminder a day, and none on days you've already studied.",
   feature7Title: "Streaks and goals, kept quiet", feature7Desc: "A calendar marks the days you studied. Set a daily goal and your streak grows with it. 3, 7, 30 and 100 days each get one short note. No confetti, and one setting hides it all.",
   feature8Title: "Your decks, your way", feature8Desc: "Organize with folders and colors, and move words freely. Import up to 1,000 words at once from a CSV file.",
-  scTitle: "A closer look", scSubtitle: "Look it up, keep it, remember it.",
+  scTitle: "What Tango can do", scSubtitle: "From a quick lookup to long-term memory, all in one app.",
   sc1Title: "More than a definition", sc1Desc: "Synonyms and related words are one tap from a new search. Usage hints and etymology give each word something to hold on to.",
   sc2Title: "Select. Search. Save.", sc2Desc: "Highlight a word in any app and pick Search in Tango. The result arrives as a notification with a button to save it.",
   sc3Title: "Tap to flip, tap to rate", sc3Desc: "Try the card. Rate how well you knew it, and Tango sets the next review for you.",
@@ -419,7 +419,7 @@ Object.assign(TRANSLATIONS.ja, {
   feature6Title: "忘れる前に復習", feature6Desc: "評価に合わせて、次の復習日を自動で調整。曜日と時間はデッキごとに決められます。通知は1日1通まで、その日にもう学習していれば届きません。",
   feature7Title: "連続記録と目標を、静かに", feature7Desc: "学習した日はカレンダーに残ります。1日の目標を決めると、連続日数が少しずつ伸びていきます。3・7・30・100日目にはひとことだけお知らせ。紙吹雪も音もなく、設定でいつでも非表示にできます。",
   feature8Title: "デッキを、自分好みに", feature8Desc: "フォルダや色で整理して、単語の移動も自由自在。CSVから最大1,000語まで、まとめて取り込めます。",
-  scTitle: "アプリをのぞいてみよう", scSubtitle: "調べる、残す、思い出す。そのための工夫を紹介します。",
+  scTitle: "Tangoでできること", scSubtitle: "調べる、残す、思い出す。ひとつのアプリで、ここまで。",
   sc1Title: "意味だけで終わらない", sc1Desc: "類義語や関連語をタップすれば、そのまま次の検索へ。使い方のヒントや語源が、覚えるときの手がかりになります。",
   sc2Title: "選ぶだけで、検索から保存まで", sc2Desc: "どのアプリでも、単語を選んで「Tangoで検索」。結果は通知で届き、ボタンひとつで保存できます。",
   sc3Title: "めくって、評価するだけ", sc3Desc: "カードをタップして、試してみてください。どれくらい覚えていたかを選ぶと、次の復習日が自動で決まります。",
@@ -491,20 +491,6 @@ Object.assign(TRANSLATIONS.ja, {
 });
 
 Object.assign(TRANSLATIONS.en, {
-  updTitle: "What's new",
-  updSubtitle: "Recently added to Tango.",
-  upd1Title: "Streaks and daily goals",
-  upd1Desc: "Pick a goal from 5 to 50 words a day and watch your streak grow. Milestones at 3, 7, 30 and 100 days get a short, quiet note.",
-  upd2Title: "One reminder a day, at most",
-  upd2Desc: "Deck, daily and while-you-were-away reminders are merged into a single notification, and skipped on days you've already studied.",
-  upd3Title: "Results as they arrive",
-  upd3Desc: "Search results start appearing as soon as they're found, so you can start reading sooner.",
-  upd4Title: "Publish in a few taps",
-  upd4Desc: "Share a deck from your word list. Title, description, category and tags are filled in for you.",
-  upd5Title: "See how your deck does",
-  upd5Desc: "Authors can see how many learners added a deck, how it's rated, and how it grew over the last 7 days.",
-  upd6Title: "Your Home, your way",
-  upd6Desc: "Tap the streak card to open your study log, or set Home to show the log only.",
   sc5Title: "Small goals, quiet streaks",
   sc5Desc: "Choose how many words to finish each day. Your streak and today's progress sit on one card, and you can hide it any time.",
   stLabel: "Streak",
@@ -518,30 +504,11 @@ Object.assign(TRANSLATIONS.en, {
   rmDaily: "Daily reminder",
   rmDeck: "Deck reminders",
   rmQuiet: "Quiet hours",
-  sc7Title: "Publish, then watch it grow",
-  sc7Desc: "Publish a deck in a few taps, then see how many learners added it and how it's rated.",
-  dsAdded: "Added",
-  dsRating: "Rating",
-  dsWeek: "Last 7 days",
   faq7Q: "If I switch phones, will my decks come with me?",
   faq7A: "Yes. Sign in with the same account on the new phone and your decks and study history are there."
 });
 
 Object.assign(TRANSLATIONS.ja, {
-  updTitle: "最近のアップデート",
-  updSubtitle: "Tangoに加わった、新しい機能です。",
-  upd1Title: "連続記録と1日の目標",
-  upd1Desc: "1日の目標は、5〜50語から選べます。連続日数が伸びていく様子を、静かに見守ります。3・7・30・100日目にはひとこと。",
-  upd2Title: "通知は1日1通まで",
-  upd2Desc: "デッキ別、毎日、しばらく開いていないときの通知を、1通にまとめました。その日にもう学習していれば、届きません。",
-  upd3Title: "検索結果が、順に表示",
-  upd3Desc: "見つかったところから表示されるので、待たずに読み始められます。",
-  upd4Title: "数タップでデッキを公開",
-  upd4Desc: "単語一覧から公開できます。タイトル・説明・カテゴリ・タグは自動で入力されます。",
-  upd5Title: "公開したデッキの反応がわかる",
-  upd5Desc: "追加した人の数、評価、直近7日の伸びを、作者がアプリで確認できます。",
-  upd6Title: "ホームの表示を選べる",
-  upd6Desc: "連続記録のカードをタップすると、学習の記録が開きます。ホームを「学習の記録のみ」の表示にもできます。",
   sc5Title: "小さな目標、静かな連続記録",
   sc5Desc: "1日に終える語数を、自分で決められます。連続日数と今日の進み具合は1枚のカードにまとまり、いつでも非表示にできます。",
   stLabel: "連続記録",
@@ -555,11 +522,32 @@ Object.assign(TRANSLATIONS.ja, {
   rmDaily: "毎日のリマインダー",
   rmDeck: "デッキ別",
   rmQuiet: "おやすみ時間帯",
-  sc7Title: "公開して、反応を見る",
-  sc7Desc: "数タップでデッキを公開。追加してくれた人の数や評価も、アプリで確認できます。",
-  dsAdded: "追加された数",
-  dsRating: "評価",
-  dsWeek: "直近7日",
   faq7Q: "機種変更しても、デッキは引き継げますか？",
   faq7A: "はい。新しいスマートフォンで同じアカウントにサインインすれば、デッキと学習の記録がそのまま使えます。"
+});
+
+Object.assign(TRANSLATIONS.en, {
+  hl1T: "60+ languages",
+  hl1D: "Words, phrases and whole sentences. Mix languages in a single search.",
+  hl2T: "One tap to keep",
+  hl2D: "Save from any app, with the meaning already filled in.",
+  hl3T: "Reviews at the right time",
+  hl3D: "Spaced repetition, with at most one gentle reminder a day.",
+  moreTitle: "And a few more things",
+  moreSubtitle: "Small details that make daily study easier.",
+  ctaTitle: "Look up your first word today.",
+  ctaSub: "Free to start on Android and iOS."
+});
+
+Object.assign(TRANSLATIONS.ja, {
+  hl1T: "60以上の言語",
+  hl1D: "単語もフレーズも文章も。言語を混ぜて、ひとつの検索で。",
+  hl2T: "ワンタップで保存",
+  hl2D: "どのアプリからでも。意味は自動で入ります。",
+  hl3T: "忘れる前に復習",
+  hl3D: "間隔をあけた復習で定着。通知は1日1通まで。",
+  moreTitle: "ほかにも、こんな工夫を",
+  moreSubtitle: "毎日の学習を、ちょっとラクにする機能です。",
+  ctaTitle: "最初の1語を、調べてみませんか。",
+  ctaSub: "AndroidとiOSで、無料で始められます。"
 });
