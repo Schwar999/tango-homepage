@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.get_login_creds"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.backpacks.tango",
+      "sha256_cert_fingerprints": [
+        "F5:89:C9:5D:5A:AD:D2:42:7F:8A:62:92:58:60:8C:9F:AF:C2:50:0B:1C:05:65:17:DE:CC:4D:58:BA:F8:96:45"
+      ]
+    }
+  }
+]
