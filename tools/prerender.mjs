@@ -21,12 +21,12 @@ const T = ctx.T;
 const META = {
   en: {
     lang: 'en', locale: 'en_US', url: SITE + '/',
-    title: 'Tango – Search any word. Remember it for good.',
+    title: 'Tango: Vocab Flashcards', // ストアに登録している名前（App Store / Google Play の英語）
     description: 'Look up words and sentences in 60+ languages, save them to a deck with one tap, and review them with spaced-repetition flashcards. Free to start on Android and iOS.',
   },
   ja: {
     lang: 'ja', locale: 'ja_JP', url: SITE + '/ja/',
-    title: 'Tango – 調べた単語を、忘れる前に復習できる単語帳アプリ',
+    title: 'Tango 単語帳 - 調べて保存・復習', // ストアに登録している名前（Google Play の日本語）
     description: '60以上の言語で単語や文を検索し、ワンタップでデッキに保存。忘れるころにフラッシュカードで復習できる、AI単語帳アプリ。AndroidとiOSに対応、無料で始められます。',
   },
 };
@@ -94,6 +94,14 @@ function setHead(html, m) {
   return html.replace(/(<meta name="viewport"[^>]*>)/, '$1\n    ' + block);
 }
 
+// ストアへのリンクを、言語ごとのストアページに向ける（script.js の updateStoreLinks と同じ宛先）
+function storeLinks(html, lang) {
+  const ja = lang === 'ja';
+  return html
+    .replace(/https:\/\/apps\.apple\.com\/[a-z]{2}\/app\/[^"]*?id6786331672/g, ja ? 'https://apps.apple.com/jp/app/id6786331672' : 'https://apps.apple.com/us/app/tango-seach-and-stock/id6786331672')
+    .replace(/https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.backpacks\.tango(&hl=[A-Za-z_]+)?/g, 'https://play.google.com/store/apps/details?id=com.backpacks.tango&hl=' + (ja ? 'ja' : 'en'));
+}
+
 function relocate(html) {
   // ja/ から見た相対パスにする（ページ内リンク・外部 URL・mailto はそのまま）
   return html.replace(/\b(href|src)="(?!#|https?:|mailto:|\/\/|\.\.\/)([^"]+)"/g, '$1="../$2"');
@@ -104,13 +112,13 @@ const src = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 // 英語（index.html を上書き）
 let en = setHead(src, META.en);
 en = en.replace(/<html lang="[^"]*"[^>]*>/, '<html lang="en">');
-en = fillI18n(en, 'en');
+en = storeLinks(fillI18n(en, 'en'), 'en');
 fs.writeFileSync(path.join(ROOT, 'index.html'), en);
 
 // 日本語（ja/index.html を生成）
 let ja = setHead(en, META.ja);
 ja = ja.replace(/<html lang="[^"]*"[^>]*>/, '<html lang="ja" data-page-lang="ja">');
-ja = fillI18n(ja, 'ja');
+ja = storeLinks(fillI18n(ja, 'ja'), 'ja');
 ja = relocate(ja);
 fs.mkdirSync(path.join(ROOT, 'ja'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'ja', 'index.html'), ja);

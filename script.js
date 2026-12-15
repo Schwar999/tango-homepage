@@ -33,9 +33,22 @@ function setLanguage(lang) {
 
     updateContent();
     updatePricing();
+    updateStoreLinks();
 
     // 次回訪問用に保存
     try { localStorage.setItem('tangoLang', lang); } catch(e) {}
+}
+
+/** ストアへのリンクを、表示言語のストアページに向ける（日本語: 日本のApp Store・Google Playの日本語ページ） */
+function updateStoreLinks() {
+    const ja = currentLanguage === 'ja';
+    document.querySelectorAll('a[href*="apps.apple.com"]').forEach(a => {
+        a.href = ja ? 'https://apps.apple.com/jp/app/id6786331672'
+                    : 'https://apps.apple.com/us/app/tango-seach-and-stock/id6786331672';
+    });
+    document.querySelectorAll('a[href*="play.google.com/store/apps/details"]').forEach(a => {
+        a.href = 'https://play.google.com/store/apps/details?id=com.backpacks.tango&hl=' + (ja ? 'ja' : 'en');
+    });
 }
 
 /** data-i18n属性を持つ全要素に翻訳テキストを適用 */
@@ -114,14 +127,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // ===== デモ: 検索 → 追加 → フラッシュカード =====
 const DEMO = {
-  en: { typed:'stairs', tag:'Spanish', ph:'Enter a word', word:'escalera', read:'/es.ka.ˈle.ɾa/', pos:'noun (f.)', def:'A set of steps connecting the floors of a building.',
-    hintL:'Usage hint', hint:'Also means "ladder" in everyday Spanish.', etyL:'Etymology', ety:'From Latin scalaria, from scala "ladder".', synL:'Synonyms', syn:['escalinata'], relL:'Related words', rel:['peldaño','barandilla','ascensor'],
-    exL:'Examples', ex:'La escalera está a la derecha.', tr:'The stairs are on the right.', sel:'Select a deck:', deck:'My Vocabulary', add:'+ Add to Deck', added:'Added to deck',
-    nav:['Search','Decks','History'], stT:'Study streak', stCL:'Current streak', stLL:'Longest streak', stU:'days', stGL:"Today's goal", miniW:'mañana', miniR:'/maˈɲa.na/', miniC:'1 / 3', decks:'Decks', prog:"Today's Progress 0/1", words:'1 word', flip:'Tap to flip', rate:['Forgot','Hard','Good','Easy'], next:'Next review: tomorrow' },
-  ja: { typed:'階段', tag:'スペイン語', ph:'単語を入力', word:'escalera', read:'/es.ka.ˈle.ɾa/', pos:'名詞（女性）', def:'建物の階と階をつなぐ、段になった通路。',
-    hintL:'使い方のヒント', hint:'日常会話では「はしご」の意味でも使われます。', etyL:'語源', ety:'ラテン語の scalaria（scala「はしご」）に由来します。', synL:'類義語', syn:['escalinata'], relL:'関連語', rel:['peldaño','barandilla','ascensor'],
-    exL:'例文', ex:'La escalera está a la derecha.', tr:'階段は右側にあります。', sel:'デッキを選択:', deck:'マイ単語帳', add:'+ デッキに追加', added:'デッキに追加しました',
-    nav:['検索','デッキ','履歴'], stT:'連続学習', stCL:'現在の連続', stLL:'最長', stU:'日', stGL:'今日の目標', miniW:'mañana', miniR:'/maˈɲa.na/', miniC:'1 / 3', decks:'デッキ', prog:'今日の進捗 0/1', words:'1語', flip:'タップでめくる', rate:['忘れた','難しい','覚えた','簡単'], next:'次回の復習: 明日' }
+  en: { typed:'break the ice', tag:'Idiom', ph:'Enter a word', word:'break the ice', read:'/breɪk ði aɪs/', pos:'idiom', def:'To ease tension and get a conversation started.',
+    hintL:'Usage hint', hint:'Used to start a friendly conversation with people you have just met.', etyL:'Etymology', ety:'A figure of speech: breaking ice to clear a path for ships.', synL:'Synonyms', syn:['warm up','get the ball rolling'], relL:'Related words', rel:['icebreaker','small talk','conversation starter'],
+    exL:'Examples', ex:'He told a joke to break the ice.', tr:'', sel:'Select a deck:', deck:'My Vocabulary', add:'+ Add to Deck', added:'Added to deck',
+    nav:['Search','Decks','History'], stT:'Study streak', stCL:'Current streak', stLL:'Longest streak', stU:'days', stGL:"Today's goal", miniW:'abjure', miniR:'/æbˈdʒʊr/', miniC:'1 / 3', decks:'Decks', prog:"Today's Progress 0/1", words:'1 word', flip:'Tap to flip', rate:['Forgot','Hard','Good','Easy'], next:'Next review: tomorrow' },
+  ja: { typed:'break the ice', tag:'イディオム', ph:'単語を入力', word:'break the ice', read:'/breɪk ði aɪs/', pos:'イディオム', def:'初対面の緊張をほぐし、会話のきっかけを作ること。',
+    hintL:'使い方のヒント', hint:'初対面の相手と打ち解けたいときに使う表現です。', etyL:'語源', ety:'船のために氷を割って進路を開くことから、という説があります。', synL:'類義語', syn:['warm up','get the ball rolling'], relL:'関連語', rel:['icebreaker','small talk','conversation starter'],
+    exL:'例文', ex:'He told a joke to break the ice.', tr:'冗談を言って、場の空気をほぐした。', sel:'デッキを選択:', deck:'マイ単語帳', add:'+ デッキに追加', added:'デッキに追加しました',
+    nav:['検索','デッキ','履歴'], stT:'連続学習', stCL:'現在の連続', stLL:'最長', stU:'日', stGL:'今日の目標', miniW:'abjure', miniR:'/æbˈdʒʊr/', miniC:'1 / 3', decks:'デッキ', prog:'今日の進捗 0/1', words:'1語', flip:'タップでめくる', rate:['忘れた','難しい','覚えた','簡単'], next:'次回の復習: 明日' }
 };
 const $d = id => document.getElementById(id);
 let demoT = [];
