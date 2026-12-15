@@ -44,7 +44,7 @@ function updateStoreLinks() {
     const ja = currentLanguage === 'ja';
     document.querySelectorAll('a[href*="apps.apple.com"]').forEach(a => {
         a.href = ja ? 'https://apps.apple.com/jp/app/id6786331672'
-                    : 'https://apps.apple.com/us/app/tango-seach-and-stock/id6786331672';
+                    : 'https://apps.apple.com/us/app/id6786331672';
     });
     document.querySelectorAll('a[href*="play.google.com/store/apps/details"]').forEach(a => {
         a.href = 'https://play.google.com/store/apps/details?id=com.backpacks.tango&hl=' + (ja ? 'ja' : 'en');
