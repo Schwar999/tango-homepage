@@ -533,6 +533,11 @@ Object.assign(TRANSLATIONS.ja, {
 });
 
 Object.assign(TRANSLATIONS.en, {
+  shotsTitle: "See it in the real app",
+  shotsSubtitle: "Screens from the Android app.",
+  shot1C: "Type a word, and narrow it down with tags",
+  shot2C: "Meaning, usage hint, synonyms and related words on one card",
+  shot3C: "Every sense, with etymology, extra info and example sentences",
   hl1T: "60+ languages",
   hl1D: "Words, phrases and whole sentences. Mix languages in a single search.",
   hl2T: "One tap to keep",
@@ -546,6 +551,11 @@ Object.assign(TRANSLATIONS.en, {
 });
 
 Object.assign(TRANSLATIONS.ja, {
+  shotsTitle: "実際のアプリ画面",
+  shotsSubtitle: "Androidアプリの画面です。",
+  shot1C: "言葉を入力。タグで言語やジャンルを絞り込み",
+  shot2C: "意味・使い方のヒント・類義語・関連語を1枚に",
+  shot3C: "語義ごとに、語源・追加情報・例文まで",
   hl1T: "60以上の言語",
   hl1D: "単語もフレーズも文章も。言語を混ぜて、ひとつの検索で。",
   hl2T: "ワンタップで保存",
