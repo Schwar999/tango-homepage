@@ -404,7 +404,7 @@ Object.assign(TRANSLATIONS.en, {
   stb1: "Ratings and reviews on every deck", stb2: "Author pages with pinned decks", stb3: "An update badge when an author improves a deck", stb4: "Share a deck with a link",
   communityNote: "Downloading decks of more than 200 words requires Premium.",
   deckN1: "JLPT N3 Vocabulary", deckM1: "420 words", deckN2: "Business Spanish", deckM2: "280 words", deckUpd: "Update available", deckN3: "Medical Terms (EN)", deckM3: "350 words",
-  freeFeat1: "AI search: 10 in stock, +1 every 30 min", freeFeat2: "Up to 5 decks", freeFeat3: "Up to 100 words per deck", freeFeat4: "Last 50 searches in history", freeFeat5: "Flashcards and reminders",
+  freeFeat1: "Free AI search: up to 58 a day (10 at once, then +1 every 30 min)", freeFeat2: "Up to 5 decks", freeFeat3: "Up to 100 words per deck", freeFeat4: "Last 50 searches in history", freeFeat5: "Flashcards and reminders",
   premFeat1: "Unlimited AI search", premFeat2: "Unlimited decks", premFeat3: "Up to 1,000 words per deck", premFeat4: "Unlimited history", premFeat5: "Meaning Flashcards and extra info"
 });
 Object.assign(TRANSLATIONS.ja, {
@@ -439,7 +439,7 @@ Object.assign(TRANSLATIONS.ja, {
   stb1: "レビューと評価で選べる", stb2: "作者ページで、デッキをまとめてチェック", stb3: "作者が更新すると、バッジでお知らせ", stb4: "リンクで、デッキを共有",
   communityNote: "200語を超えるデッキのダウンロードには、プレミアムが必要です。",
   deckN1: "JLPT N3 単語", deckM1: "420語", deckN2: "ビジネススペイン語", deckM2: "280語", deckUpd: "更新あり", deckN3: "医学英単語", deckM3: "350語",
-  freeFeat1: "AI検索は10回分のストック（30分ごとに1回ぶん回復）", freeFeat2: "デッキは5つまで", freeFeat3: "1デッキ100語まで", freeFeat4: "履歴は直近50件", freeFeat5: "フラッシュカードと復習の通知",
+  freeFeat1: "AI検索は無料で1日最大58回まで（最初の10回＋30分ごとに1回ぶん回復）", freeFeat2: "デッキは5つまで", freeFeat3: "1デッキ100語まで", freeFeat4: "履歴は直近50件", freeFeat5: "フラッシュカードと復習の通知",
   premFeat1: "AI検索が無制限", premFeat2: "デッキ数が無制限", premFeat3: "1デッキ1,000語まで", premFeat4: "履歴が無制限", premFeat5: "意味フラッシュカードと豆知識"
 });
 
@@ -457,9 +457,9 @@ Object.assign(TRANSLATIONS.en, {
   stb6: "See how many learners added your deck, how it's rated, and how it grew over the last 7 days",
   faqTitle: "Frequently asked questions",
   faq1Q: "Is Tango free?",
-  faq1A: "Yes. The free plan includes AI search (a stock of 10 that refills by 1 every 30 minutes), up to 5 decks, and flashcards with reminders. Premium lifts the search and deck limits.",
+  faq1A: "Yes. The free plan includes AI search (up to 58 a day: 10 at once, then 1 more every 30 minutes), up to 5 decks, and flashcards with reminders. Premium lifts the search and deck limits.",
   faq2Q: "Which languages can I search in?",
-  faq2A: "More than 60. You can mix languages in a single search, such as \"stairs in Spanish\" or \"みかん 英語\".",
+  faq2A: "More than 60, including English, Japanese, Korean, Chinese, Spanish, French, German, Italian, Portuguese, Russian, Arabic, Hindi, Thai, Vietnamese and Indonesian. You can mix languages in a single search, such as \"stairs in Spanish\" or \"みかん 英語\".",
   faq3Q: "How do I cancel Premium?",
   faq3A: "Cancel any time in Google Play (Subscriptions → Tango), or on iPhone in Settings → your name → Subscriptions → Tango. Premium stays active until the end of the current billing period.",
   faq4Q: "Will Tango send me a lot of notifications?",
@@ -476,9 +476,9 @@ Object.assign(TRANSLATIONS.ja, {
   stb6: "作者は、追加された数・評価・直近7日の伸びを確認できる",
   faqTitle: "よくある質問",
   faq1Q: "無料で使えますか？",
-  faq1A: "はい、無料で始められます。無料プランでは、AI検索（10回分のストックが30分ごとに1回ぶん回復）、5つまでのデッキ、フラッシュカードと復習の通知が使えます。プレミアムにすると、検索とデッキ数の上限がなくなります。",
+  faq1A: "はい、無料で始められます。無料プランでは、AI検索（1日最大58回まで。最初の10回分に加えて、30分ごとに1回ぶん回復）、5つまでのデッキ、フラッシュカードと復習の通知が使えます。プレミアムにすると、検索とデッキ数の上限がなくなります。",
   faq2Q: "どの言語で検索できますか？",
-  faq2A: "60以上の言語に対応しています。「stairs in Spanish」や「みかん 英語」のように、ひとつの検索に複数の言語を混ぜることもできます。",
+  faq2A: "60以上の言語に対応しています。英語・日本語・韓国語・中国語・スペイン語・フランス語・ドイツ語・イタリア語・ポルトガル語・ロシア語・アラビア語・ヒンディー語・タイ語・ベトナム語・インドネシア語などで検索できます。「stairs in Spanish」や「みかん 英語」のように、ひとつの検索に複数の言語を混ぜることもできます。",
   faq3Q: "プレミアムの解約方法は？",
   faq3A: "Google Playの「定期購入」→ Tango、またはiPhoneの「設定」→ 自分の名前 →「サブスクリプション」→ Tango から、いつでも解約できます。解約後も、現在の請求期間が終わるまでプレミアムをご利用いただけます。",
   faq4Q: "通知が頻繁に届きませんか？",
@@ -505,7 +505,10 @@ Object.assign(TRANSLATIONS.en, {
   rmDeck: "Deck reminders",
   rmQuiet: "Quiet hours",
   faq7Q: "If I switch phones, will my decks come with me?",
-  faq7A: "Yes. Sign in with the same account on the new phone and your decks and study history are there."
+  faq7A: "Yes. Sign in with the same account on the new phone and your decks and study history are there.",
+  faq8Q: "Can I use Tango offline?",
+  faq8A: "Partly. Without a connection you can still look up words you have searched before. New AI searches, sign-in, importing and the Deck Store need an internet connection.",
+  freeCurrency: "$"
 });
 
 Object.assign(TRANSLATIONS.ja, {
@@ -523,7 +526,10 @@ Object.assign(TRANSLATIONS.ja, {
   rmDeck: "デッキ別",
   rmQuiet: "おやすみ時間帯",
   faq7Q: "機種変更しても、デッキは引き継げますか？",
-  faq7A: "はい。新しいスマートフォンで同じアカウントにサインインすれば、デッキと学習の記録がそのまま使えます。"
+  faq7A: "はい。新しいスマートフォンで同じアカウントにサインインすれば、デッキと学習の記録がそのまま使えます。",
+  faq8Q: "オフラインでも使えますか？",
+  faq8A: "一部使えます。オフラインでも、以前に検索した単語は端末に保存された内容から表示できます。新しいAI検索、サインイン、インポート、デッキストアはインターネット接続が必要です。",
+  freeCurrency: "¥"
 });
 
 Object.assign(TRANSLATIONS.en, {
