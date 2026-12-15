@@ -1157,3 +1157,13 @@ section+section{border-top:1px solid rgba(27,47,69,.08)}
 .dm-st-g .bar{height:3px;margin-top:5px;border-radius:2px;background:#E0E0E0;overflow:hidden}
 .dm-st-g .bar i{display:block;width:0;height:100%;background:#7E57C2}
 
+
+/* 実機スクリーンショット */
+.shots{background:var(--crimson-pale);padding:72px 0}
+.shots-grid{display:grid;grid-template-columns:repeat(3,minmax(0,260px));justify-content:center;gap:40px;margin-top:40px}
+.shot{margin:0;text-align:center}
+.shot img{display:block;width:100%;height:auto;border-radius:28px;border:1px solid var(--border);box-shadow:0 18px 40px rgba(27,47,69,.16);background:#fff}
+.shot .shot-ja,html[lang="ja"] .shot .shot-en{display:none}
+html[lang="ja"] .shot .shot-ja{display:block}
+.shot figcaption{margin-top:16px;font-size:.95rem;line-height:1.6;color:var(--ink)}
+@media (max-width:760px){.shots{padding:48px 0}.shots-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:20px;justify-content:flex-start;padding:8px 24px 24px;margin:32px -24px 0}.shot{flex:0 0 72%;max-width:280px;scroll-snap-align:center}}
