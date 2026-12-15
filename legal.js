@@ -20,6 +20,10 @@ function setLanguage(lang) {
 
     document.documentElement.lang = lang;
     updateContent();
+    // トップへ戻るリンクは、日本語のとき日本語ページ（/ja/）に向ける
+    document.querySelectorAll('a[href="index.html"], a[href="ja/"]').forEach(a => {
+        a.setAttribute('href', lang === 'ja' ? 'ja/' : 'index.html');
+    });
 
     try {
         localStorage.setItem('tangoLang', lang);
