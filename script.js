@@ -127,10 +127,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // ===== デモ: 検索 → 追加 → フラッシュカード =====
 const DEMO = {
-  en: { typed:'break the ice', tag:'Idiom', ph:'Enter a word', word:'break the ice', read:'/breɪk ði aɪs/', pos:'idiom', def:'To ease tension and get a conversation started.',
-    hintL:'Usage hint', hint:'Used to start a friendly conversation with people you have just met.', etyL:'Etymology', ety:'A figure of speech: breaking ice to clear a path for ships.', synL:'Synonyms', syn:['warm up','get the ball rolling'], relL:'Related words', rel:['icebreaker','small talk','conversation starter'],
-    exL:'Examples', ex:'He told a joke to break the ice.', tr:'', sel:'Select a deck:', deck:'My Vocabulary', add:'+ Add to Deck', added:'Added to deck',
-    nav:['Search','Decks','History'], stT:'Study streak', stCL:'Current streak', stLL:'Longest streak', stU:'days', stGL:"Today's goal", miniW:'abjure', miniR:'/æbˈdʒʊr/', miniC:'1 / 3', decks:'Decks', prog:"Today's Progress 0/1", words:'1 word', flip:'Tap to flip', rate:['Forgot','Hard','Good','Easy'], next:'Next review: tomorrow' },
+  en: { typed:'stairs', tag:'Spanish', ph:'Enter a word', word:'escalera', read:'/es.ka.ˈle.ɾa/', pos:'noun (f.)', def:'A set of steps connecting the floors of a building.',
+    hintL:'Usage hint', hint:'Also means "ladder" in everyday Spanish.', etyL:'Etymology', ety:'From Latin scalaria, from scala "ladder".', synL:'Synonyms', syn:['escalinata'], relL:'Related words', rel:['peldaño','barandilla','ascensor'],
+    exL:'Examples', ex:'La escalera está a la derecha.', tr:'The stairs are on the right.', sel:'Select a deck:', deck:'My Vocabulary', add:'+ Add to Deck', added:'Added to deck',
+    nav:['Search','Decks','History'], stT:'Study streak', stCL:'Current streak', stLL:'Longest streak', stU:'days', stGL:"Today's goal", miniW:'mañana', miniR:'/maˈɲa.na/', miniC:'1 / 3', decks:'Decks', prog:"Today's Progress 0/1", words:'1 word', flip:'Tap to flip', rate:['Forgot','Hard','Good','Easy'], next:'Next review: tomorrow' },
   ja: { typed:'break the ice', tag:'イディオム', ph:'単語を入力', word:'break the ice', read:'/breɪk ði aɪs/', pos:'イディオム', def:'初対面の緊張をほぐし、会話のきっかけを作ること。',
     hintL:'使い方のヒント', hint:'初対面の相手と打ち解けたいときに使う表現です。', etyL:'語源', ety:'船のために氷を割って進路を開くことから、という説があります。', synL:'類義語', syn:['warm up','get the ball rolling'], relL:'関連語', rel:['icebreaker','small talk','conversation starter'],
     exL:'例文', ex:'He told a joke to break the ice.', tr:'冗談を言って、場の空気をほぐした。', sel:'デッキを選択:', deck:'マイ単語帳', add:'+ デッキに追加', added:'デッキに追加しました',
