@@ -98,7 +98,7 @@ function setHead(html, m) {
 function storeLinks(html, lang) {
   const ja = lang === 'ja';
   return html
-    .replace(/https:\/\/apps\.apple\.com\/[a-z]{2}\/app\/[^"]*?id6786331672/g, ja ? 'https://apps.apple.com/jp/app/id6786331672' : 'https://apps.apple.com/us/app/tango-seach-and-stock/id6786331672')
+    .replace(/https:\/\/apps\.apple\.com\/[a-z]{2}\/app\/[^"]*?id6786331672/g, ja ? 'https://apps.apple.com/jp/app/id6786331672' : 'https://apps.apple.com/us/app/id6786331672')
     .replace(/https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.backpacks\.tango(&hl=[A-Za-z_]+)?/g, 'https://play.google.com/store/apps/details?id=com.backpacks.tango&hl=' + (ja ? 'ja' : 'en'));
 }
 
