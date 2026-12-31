@@ -1167,3 +1167,6 @@ section+section{border-top:1px solid rgba(27,47,69,.08)}
 html[lang="ja"] .shot .shot-ja{display:block}
 .shot figcaption{margin-top:16px;font-size:.95rem;line-height:1.6;color:var(--ink)}
 @media (max-width:760px){.shots{padding:48px 0}.shots-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:20px;justify-content:flex-start;padding:8px 24px 24px;margin:32px -24px 0}.shot{flex:0 0 72%;max-width:280px;scroll-snap-align:center}}
+
+/* MCP の案内ページ: 接続先のアドレス */
+.legal-content code.mcp-url { display: inline-block; padding: 8px 12px; background: #f3f0fb; border-radius: 8px; font-size: 0.95em; word-break: break-all; }
