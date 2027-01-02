@@ -501,7 +501,7 @@ const TRANSLATIONS = {
 };
 
 Object.assign(TRANSLATIONS.en, {
-  heroTitle: "Search any word.<br>Remember it for good.",
+  heroTitle: "<span class=\"nb\">Search any word.</span><br><span class=\"nb\">Remember it</span> <span class=\"nb\">for good.</span>",
   heroSubtitle: "Look up words in any language, save them to a deck, and review them with flashcards just before you forget.",
   featuresTitle: "What Tango can do", featuresSubtitle: "From a quick lookup to long-term memory, all in one app.",
   feature1Title: "Look up anything, in any language", feature1Desc: "Words, phrases, even whole sentences, in 60+ languages. Mix languages, like \"stairs in Spanish\", and still land on the meaning you need.",
@@ -537,7 +537,7 @@ Object.assign(TRANSLATIONS.en, {
   premFeat1: "Unlimited AI search", premFeat2: "Unlimited decks", premFeat3: "Up to 1,000 words per deck", premFeat4: "Unlimited history", premFeat5: "Meaning Flashcards and extra info"
 });
 Object.assign(TRANSLATIONS.ja, {
-  heroTitle: "気になった単語を、<br>調べて、残して、忘れない。",
+  heroTitle: "<span class=\"nb\">気になった単語を、</span><br><span class=\"nb\">調べて、</span><span class=\"nb\">残して、</span><span class=\"nb\">忘れない。</span>",
   heroSubtitle: "どの言語の単語でも、意味・例文・語源までAIがまとめて表示。デッキに保存しておけば、忘れかけたころにフラッシュカードで復習できます。",
   featuresTitle: "Tangoでできること", featuresSubtitle: "調べるだけで終わらせない。覚えるところまで、ひとつのアプリで。",
   feature1Title: "言語を気にせず、調べられる", feature1Desc: "単語はもちろん、フレーズや文章まで。「stairs in Spanish」のように言語を混ぜても、知りたい意味にたどり着けます。",
