@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI アプリから使う | Tango</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ===== 法的ページ専用ナビ ===== -->
+    <nav class="legal-page-nav">
+        <div class="nav-container container">
+            <a href="index.html" class="logo-link">
+                <img src="tango_logo.png" alt="Tango" class="nav-logo-img">
+            </a>
+            <div class="nav-right">
+                <select class="language-dropdown" id="languageSelect" onchange="setLanguage(this.value)">
+                    <option value="en">🇺🇸 EN</option>
+                    <option value="ja">🇯🇵 JP</option>
+                </select>
+                <a href="index.html" class="legal-back-link">
+                    
+                    <span data-i18n="backToHome">← Back to Home</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== MCP の案内 ===== -->
+    <section class="legal-section">
+        <div class="container">
+            <div class="legal-content">
+
+                <h1 data-i18n="mcpTitle">ChatGPT・Claude から Tango を使う</h1>
+                <p class="last-updated" data-i18n="mcpLastUpdated">最終更新日：2026年12月31日</p>
+                <p data-i18n="mcpIntro"></p>
+
+                <h2 data-i18n="mcp1Title">1. できること</h2>
+                <ul>
+                    <li data-i18n="mcp1Item1"></li>
+                    <li data-i18n="mcp1Item2"></li>
+                    <li data-i18n="mcp1Item3"></li>
+                    <li data-i18n="mcp1Item4"></li>
+                    <li data-i18n="mcp1Item5"></li>
+                </ul>
+                <p data-i18n="mcp1Note"></p>
+
+                <h2 data-i18n="mcp2Title">2. つなぎ方</h2>
+                <p data-i18n="mcp2Status"></p>
+
+                <h3 data-i18n="mcp2aTitle">方法 A：コネクタの一覧から</h3>
+                <ul>
+                    <li data-i18n="mcp2aClaude"></li>
+                    <li data-i18n="mcp2aChatgpt"></li>
+                </ul>
+
+                <h3 data-i18n="mcp2bTitle">方法 B：カスタムコネクタ</h3>
+                <p data-i18n="mcp2bIntro"></p>
+                <p><code class="mcp-url">https://tango-mcp.web.app/mcp</code></p>
+
+                <h4 data-i18n="mcp2bClaudeTitle">Claude</h4>
+                <ol>
+                    <li data-i18n="mcp2bClaude1"></li>
+                    <li data-i18n="mcp2bClaude2"></li>
+                    <li data-i18n="mcp2bClaude3"></li>
+                    <li data-i18n="mcp2bClaude4"></li>
+                    <li data-i18n="mcp2bClaude5"></li>
+                </ol>
+                <p data-i18n="mcp2bClaudeTeam"></p>
+
+                <h4 data-i18n="mcp2bChatgptTitle">ChatGPT</h4>
+                <ol>
+                    <li data-i18n="mcp2bChatgpt1"></li>
+                    <li data-i18n="mcp2bChatgpt2"></li>
+                    <li data-i18n="mcp2bChatgpt3"></li>
+                    <li data-i18n="mcp2bChatgpt4"></li>
+                    <li data-i18n="mcp2bChatgpt5"></li>
+                    <li data-i18n="mcp2bChatgpt6"></li>
+                </ol>
+
+                <p data-i18n="mcp2Signin"></p>
+                <p data-i18n="mcp2Note"></p>
+
+                <h2 data-i18n="mcp3Title">3. 許可の範囲と安全面</h2>
+                <ul>
+                    <li data-i18n="mcp3Item1"></li>
+                    <li data-i18n="mcp3Item2"></li>
+                    <li data-i18n="mcp3Item3"></li>
+                    <li data-i18n="mcp3Item4"></li>
+                    <li data-i18n="mcp3Item5"></li>
+                </ul>
+
+                <h2 data-i18n="mcp4Title">4. 解除</h2>
+                <p data-i18n="mcp4Content"></p>
+                <p><a href="https://tango-mcp.web.app/connections" data-i18n="mcp4LinkText">接続の管理</a></p>
+
+                <h2 data-i18n="mcp5Title">5. データとプライバシー</h2>
+                <p><span data-i18n="mcp5Content"></span> <a href="privacy.html" data-i18n="mcp5LinkText">プライバシーポリシー</a></p>
+
+                <div class="legal-contact-box">
+                    <strong data-i18n="mcpContact">AI アプリとの連携に関するお問い合わせ：</strong>
+                    <a href="mailto:support@tommy-tech.net">support@tommy-tech.net</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 法的ページ簡易フッター ===== -->
+    <footer class="legal-footer">
+        <div class="container">
+            <div>
+                <a href="mcp.html" data-i18n="mcpLink">AI アプリから使う</a>
+                <a href="commerce.html" data-i18n="commerceLink">特定商取引法に基づく表記</a>
+                <a href="terms.html" data-i18n="termsLink">利用規約</a>
+                <a href="privacy.html" data-i18n="privacyLink">プライバシーポリシー</a>
+            </div>
+            <p style="margin-top:16px;">© <span id="currentYear"></span> Tango. <span data-i18n="footerRights">All rights reserved.</span></p>
+        </div>
+    </footer>
+
+    <script src="translations.js"></script>
+    <script src="legal.js"></script>
+</body>
+</html>
