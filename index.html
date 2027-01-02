@@ -41,10 +41,11 @@
     <nav class="navbar">
         <div class="nav-container">
             <a href="index.html" class="logo-link">
-                <img src="tango_logo.png" alt="Tango" class="nav-logo-img">
+                <img src="images/icons/tango-icon-256.png" alt="" class="logo-icon" width="52" height="52"><span class="logo-text">Tango</span>
             </a>
             <div class="nav-menu">
                 <a href="#features" data-i18n="navFeatures">Features</a>
+                <a href="mcp.html" data-i18n="navAi">AI</a>
                 <a href="#how-it-works" data-i18n="navHowItWorks">How It Works</a>
                 <a href="#pricing" data-i18n="navPricing">Pricing</a>
                 <a href="#contact" data-i18n="navContact">Contact</a>
@@ -66,7 +67,7 @@
 
             <!-- 左カラム -->
             <div class="hero-text">
-                <h1 class="hero-title" data-i18n="heroTitle">Search any word.<br>Remember it for good.</h1>
+                <h1 class="hero-title" data-i18n="heroTitle"><span class="nb">Search any word.</span><br><span class="nb">Remember it</span> <span class="nb">for good.</span></h1>
                 <p class="hero-subtitle" data-i18n="heroSubtitle">Look up words in any language, save them to a deck, and review them with flashcards just before you forget.</p>
                 <div class="hero-buttons">
                     <a href="https://play.google.com/store/apps/details?id=com.backpacks.tango&hl=en" target="_blank"
@@ -112,6 +113,12 @@
         <div class="hl"><b data-i18n="hl1T">60+ languages</b><span data-i18n="hl1D">Words, phrases and whole sentences. Mix languages in a single search.</span></div>
         <div class="hl"><b data-i18n="hl2T">One tap to keep</b><span data-i18n="hl2D">Save from any app, with the meaning already filled in.</span></div>
         <div class="hl"><b data-i18n="hl3T">Reviews at the right time</b><span data-i18n="hl3D">Spaced repetition, with at most one gentle reminder a day.</span></div>
+    </div></section>
+
+    <!-- ===== AI 連携の紹介 ===== -->
+    <section class="ai-promo" id="ai"><div class="container ai-promo-inner">
+        <div class="ai-promo-text"><span class="ai-badge" data-i18n="aiBadge">NEW · AI</span><h2 class="ai-promo-title" data-i18n="aiPromoTitle"><span class="nb">Just talk to an AI.</span> <span class="nb">Your vocab deck builds itself.</span></h2><p class="ai-promo-sub" data-i18n="aiPromoSub">Connect ChatGPT or Claude to Tango, then just ask: “Make a deck of 30 travel words.” The AI builds and tidies your decks for you. You only set it up once.</p><ul class="ai-benefits"><li><span class="ai-ico ai-ico1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.3A8 8 0 1 1 21 12z"/></svg></span><div><b data-i18n="aiB1T">Ask, and the deck appears</b><span class="d" data-i18n="aiB1D">Say “30 words about cooking” and the deck and words are added (up to 200 at a time).</span></div></li><li><span class="ai-ico ai-ico2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span><div><b data-i18n="aiB2T">Tidying and fixing, too</b><span class="d" data-i18n="aiB2D">Find duplicates, rewrite meanings, rename decks. Each one takes a single sentence.</span></div></li><li><span class="ai-ico ai-ico3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8.3-8 9-4.8-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><b data-i18n="aiB3T">Safe to hand over</b><span class="d" data-i18n="aiB3D">An AI can never delete or publish anything. It is used only when you allow it, and you can disconnect any time.</span></div></li></ul><div class="ai-cta"><a class="btn-ai" href="mcp.html" data-i18n="aiCta">See how to connect →</a><span class="ai-works" data-i18n="aiWorks">Works with ChatGPT and Claude</span></div></div>
+        <div class="ai-promo-demo"><div class="ai-chat" aria-hidden="true"><div class="ai-chat-head"><i></i><i></i><i></i><span data-i18n="chatHead">AI app (ChatGPT, Claude, and more)</span></div><div class="ai-chat-body"><div class="ai-msg me" style="--d:.1s"><p data-i18n="chatQ1">Make a new deck of 30 English words for travel</p></div><div class="ai-msg bot" style="--d:.9s"><span class="av"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span><div class="bub"><p data-i18n="chatA1">Done. I created a “Travel English” deck and added 30 words ✓</p><div class="ai-deck"><b data-i18n="chatDeckName">Travel English</b><small data-i18n="chatDeckCount">30 words</small><div class="ai-chips"><span>boarding pass</span><span>receipt</span><span>refund</span><span>+27</span></div></div></div></div><div class="ai-msg me" style="--d:1.9s"><p data-i18n="chatQ2">Explain “refund” in words a kid could understand</p></div><div class="ai-msg bot" style="--d:2.7s"><span class="av"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span><div class="bub"><p data-i18n="chatA2">Updated ✓ refund = getting your money back</p></div></div></div></div></div>
     </div></section>
 
     <!-- ===== 実機スクリーンショット ===== -->
@@ -315,7 +322,7 @@
         <div class="container">
             <div class="footer-content">
                 <div class="footer-brand">
-                    <img src="tango_logo.png" alt="Tango" class="footer-logo-img">
+                    <div class="footer-logo"><img src="images/icons/tango-icon-256.png" alt="" class="logo-icon" width="48" height="48"><span class="logo-text">Tango</span></div>
                     <p data-i18n="footerTagline">Search, learn, and never forget.</p>
                 </div>
                 <div class="footer-links">
@@ -351,6 +358,7 @@
 
     <script src="translations.js"></script>
     <script src="script.js"></script>
+    <script src="ai.js"></script>
 </body>
 
 </html>

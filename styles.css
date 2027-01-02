@@ -1173,3 +1173,197 @@ html[lang="ja"] .shot .shot-ja{display:block}
 
 /* MCP の案内ページ: 接続先のアドレス */
 .legal-content code.mcp-url { display: inline-block; padding: 8px 12px; background: #f3f0fb; border-radius: 8px; font-size: 0.95em; word-break: break-all; }
+
+
+/* ===== v4: 新ロゴ・見出しの折り返し・飾りの形（配色は、これまでのまま）。2027-01 ===== */
+
+/* ロゴ: 新しいアプリアイコン + 文字 */
+.logo-link{gap:10px}
+.logo-icon{width:52px;height:52px;border-radius:12px;display:block;flex-shrink:0;box-shadow:0 2px 8px rgba(27,47,69,.2)}
+.logo-text{font-family:'Outfit','Noto Sans JP',sans-serif;font-weight:800;font-size:30px;letter-spacing:-.7px;line-height:1;color:var(--ink)}
+.footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.footer-logo .logo-icon{box-shadow:0 0 0 1px rgba(255,255,255,.2)}
+.footer-logo .logo-icon{width:48px;height:48px;border-radius:11px}
+.footer-logo .logo-text{color:#fff;font-size:28px}
+@media (max-width:768px){.logo-icon{width:44px;height:44px;border-radius:10px}.logo-text{font-size:26px}.footer-logo .logo-icon{width:44px;height:44px}.footer-logo .logo-text{font-size:26px}}
+
+/* ヒーローの見出し: 文節ごとに折り返し（途中で切れない）。サイズは、列の幅（2 列のとき 546px）から決める */
+.hero-title{font-size:clamp(28px,3.3vw,42px);line-height:1.25;letter-spacing:-.5px;text-wrap:balance}
+.hero-title .nb{display:inline-block}
+.hero-title:lang(ja){font-size:clamp(24px,3.2vw,40px);line-height:1.4;letter-spacing:0}
+@media (max-width:900px){
+  .hero-title{font-size:clamp(28px,6.4vw,42px)}
+  .hero-title:lang(ja){font-size:clamp(24px,6.4vw,40px)}
+  .hero-title::after{margin-left:auto;margin-right:auto}
+}
+
+/* 飾り: ひし形 → リング（アイコンの輪の形。色は、これまでのまま） */
+.dia{width:10px;height:10px;box-sizing:border-box;border:3px solid var(--coral);background:transparent!important;border-radius:50%;transform:none}
+.pricing-card.featured .dia,.deck-card .dia{border-color:var(--gold)}
+.deck-card-2 .dia{border-color:var(--coral)}
+.deck-card .dia{width:14px;height:14px}
+.store-list li::before,.mini-list li::before{box-sizing:border-box;width:10px;height:10px;border:3px solid var(--coral);background:transparent;border-radius:50%;transform:none}
+
+
+/* ===== v5: ヘッダーと、ヒーローの華やかさ（配色は、これまでのまま）。2027-01 ===== */
+
+/* ヘッダー: 上の 4 色の帯・影・メニューの下線・ボタンのグラデーション */
+.navbar,.legal-page-nav{box-shadow:0 6px 24px rgba(20,96,107,.10)}
+.navbar::before,.legal-page-nav::before{content:'';position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--coral),var(--mint),var(--teal),var(--crimson));z-index:1}
+.nav-menu a{position:relative}
+.nav-menu a::after{content:'';position:absolute;left:0;right:0;bottom:-8px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--gold),var(--coral));transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.nav-menu a:hover::after{transform:scaleX(1)}
+.navbar .btn-primary{background:linear-gradient(135deg,#14606B,#309CA8);box-shadow:0 4px 14px rgba(20,96,107,.30)}
+.navbar .btn-primary:hover{background:linear-gradient(135deg,#0C4A55,#14606B);box-shadow:0 8px 20px rgba(20,96,107,.35)}
+
+/* ヒーロー: アイコンの輪とカードの形の飾り（images/hero-deco.svg。ゆっくり浮く）・電話の後ろの光・3 色の線 */
+.hero-background::after{display:block;content:'';position:absolute;inset:0;background:url('images/hero-deco.svg') center/cover no-repeat;opacity:1;pointer-events:none;animation:heroFloat 22s ease-in-out infinite alternate}
+@keyframes heroFloat{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(0,-14px,0) scale(1.03)}}
+@media (prefers-reduced-motion:reduce){.hero-background::after{animation:none}}
+.hero-title::after{width:96px;height:5px;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--coral),var(--mint))}
+.hero::after{height:6px;background:linear-gradient(90deg,var(--gold),var(--coral),var(--mint),var(--teal))}
+.btn-hero{box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.btn-hero:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(0,0,0,.32)}
+.hero-demo::before{content:'';position:absolute;inset:-8% -14%;background:radial-gradient(closest-side,rgba(168,238,228,.30),transparent 72%);z-index:-1;pointer-events:none}
+@media (max-width:900px){.hero-background::after{background-position:70% center}.hero-demo::before{inset:-4% -8%}}
+
+
+/* ===== v6: AI 連携（トップの紹介・AI 連携ページ）。配色は、これまでのまま ===== */
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+[id]{scroll-margin-top:84px}
+.ai-badge{display:inline-flex;align-items:center;padding:6px 14px;border-radius:999px;background:var(--gold);color:var(--ink);font-size:13px;font-weight:800;letter-spacing:.06em}
+.ai-ico{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;color:#fff;box-shadow:0 8px 18px rgba(20,96,107,.18)}
+.ai-ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ai-ico1{background:linear-gradient(135deg,var(--gold),var(--coral))}
+.ai-ico2{background:linear-gradient(135deg,var(--mint),var(--teal))}
+.ai-ico3{background:linear-gradient(135deg,var(--teal),#14606B)}
+.btn-ai{display:inline-flex;align-items:center;justify-content:center;padding:15px 30px;border-radius:999px;background:linear-gradient(135deg,#14606B,#309CA8);color:#fff;font-weight:800;font-size:16px;text-decoration:none;box-shadow:0 10px 24px rgba(20,96,107,.32);transition:transform .2s,box-shadow .2s}
+.btn-ai:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(20,96,107,.38)}
+.btn-ai.alt{background:#fff;color:#14606B;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.ai-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+.ai-works{font-size:14px;font-weight:700;color:var(--crimson)}
+
+/* チャットの見本 */
+.ai-chat{width:100%;max-width:520px;margin:0 auto;overflow:hidden;border-radius:22px;background:#fff;border:1px solid rgba(20,96,107,.10);box-shadow:0 24px 60px rgba(20,96,107,.24)}
+.ai-chat-head{display:flex;align-items:center;gap:7px;padding:14px 18px;background:linear-gradient(90deg,#0C4A55,#14606B);color:#fff;font-size:13px;font-weight:700}
+.ai-chat-head i{width:10px;height:10px;border-radius:50%}
+.ai-chat-head i:nth-child(1){background:var(--coral)}.ai-chat-head i:nth-child(2){background:var(--gold)}.ai-chat-head i:nth-child(3){background:var(--mint)}
+.ai-chat-head span{margin-left:8px;opacity:.92}
+.ai-chat-body{display:flex;flex-direction:column;gap:14px;padding:22px 18px 24px;background:#F6FBFA}
+.ai-msg{display:flex;gap:10px;max-width:92%}
+.ai-msg p{padding:12px 16px;border-radius:18px;font-size:15px;line-height:1.6}
+.ai-msg.me{align-self:flex-end}
+.ai-msg.me p{background:linear-gradient(135deg,#14606B,#309CA8);color:#fff;border-bottom-right-radius:6px}
+.ai-msg.bot{align-self:flex-start}
+.ai-msg .av{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--coral));color:#fff}
+.ai-msg .av svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.ai-msg.bot p{background:#fff;color:var(--ink);border:1px solid #DCEBE9;border-bottom-left-radius:6px}
+.ai-msg .bub{display:flex;flex-direction:column;gap:10px;min-width:0}
+.ai-deck{padding:12px 14px;border-radius:14px;background:#fff;border:1px solid #DCEBE9;border-left:5px solid var(--gold);box-shadow:0 6px 16px rgba(20,96,107,.08)}
+.ai-deck b{font-size:15px;color:var(--ink)}
+.ai-deck small{margin-left:8px;font-size:12px;font-weight:700;color:var(--crimson)}
+.ai-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ai-chips span{padding:3px 10px;border-radius:999px;background:var(--crimson-pale);color:#14606B;font-size:12px;font-weight:600}
+.ai-chat.pre .ai-msg{opacity:0;transform:translateY(10px)}
+.ai-chat.go .ai-msg{opacity:1;transform:none;transition:opacity .5s ease var(--d,0s),transform .5s ease var(--d,0s)}
+
+/* トップの紹介 */
+.ai-promo{position:relative;overflow:hidden;padding:88px 0;background:linear-gradient(180deg,#fff 0%,var(--crimson-pale) 100%)}
+.ai-promo::before{content:'';position:absolute;right:-180px;top:-150px;width:560px;height:560px;border-radius:50%;border:56px solid rgba(240,192,72,.22)}
+.ai-promo::after{content:'';position:absolute;left:-130px;bottom:-170px;width:380px;height:380px;border-radius:50%;border:40px solid rgba(108,204,192,.24)}
+.ai-promo-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.ai-promo-title{margin:16px 0 14px;font-size:clamp(28px,3.8vw,44px);line-height:1.25;font-weight:800;color:var(--ink)}
+.ai-promo-title .nb{display:inline-block}
+.ai-promo-sub{margin-bottom:26px;font-size:17px;line-height:1.85;color:var(--text-light)}
+.ai-benefits{list-style:none;display:grid;gap:18px;margin-bottom:30px}
+.ai-benefits li{display:flex;align-items:flex-start;gap:16px}
+.ai-benefits b{display:block;margin-bottom:2px;font-size:18px;font-weight:800;color:var(--ink)}
+.ai-benefits .d{font-size:15px;line-height:1.7;color:var(--text-light)}
+@media (max-width:900px){.ai-promo{padding:64px 0}.ai-promo-inner{grid-template-columns:1fr;gap:40px}}
+
+/* AI 連携ページ */
+.ai-wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.ai-hero{position:relative;overflow:hidden;padding:72px 0 84px;color:#fff;background:linear-gradient(135deg,#0C4A55 0%,#14606B 55%,#1B2F45 100%)}
+.ai-hero::before{content:'';position:absolute;inset:0;background:url('images/hero-deco.svg') center/cover no-repeat;pointer-events:none}
+.ai-hero-inner{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.ai-hero h1{margin:16px 0 14px;font-size:clamp(30px,4.4vw,52px);line-height:1.22;font-weight:800;color:#fff}
+.ai-hero h1 .nb{display:inline-block}
+.ai-hero .lead{margin-bottom:26px;font-size:17px;line-height:1.85;color:rgba(255,255,255,.9)}
+.ai-hero .note{margin-top:16px;font-size:14px;line-height:1.7;color:rgba(255,255,255,.8)}
+.ai-sec{padding:76px 0;background:#fff}
+.ai-sec.alt{background:var(--crimson-pale)}
+.ai-h2{margin-bottom:10px;text-align:center;font-size:clamp(24px,3.2vw,34px);font-weight:800;color:var(--crimson)}
+.ai-h2-sub{margin-bottom:40px;text-align:center;font-size:16px;line-height:1.8;color:var(--text-light)}
+.ai-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.ai-card{padding:24px 22px;border-radius:18px;background:#fff;border:1px solid #DCEBE9;box-shadow:0 10px 26px rgba(20,96,107,.08)}
+.ai-card .ai-ico{margin-bottom:14px}
+.ai-card h3{margin-bottom:6px;font-size:19px;font-weight:800;color:var(--ink)}
+.ai-card p{font-size:14.5px;line-height:1.75;color:var(--text-light)}
+.ai-card .eg{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--crimson-pale);color:#14606B;font-size:13.5px;font-weight:700;line-height:1.6}
+.ai-no{display:inline-grid;place-items:center;width:34px;height:34px;margin-bottom:12px;border-radius:50%;background:var(--gold);color:var(--ink);font-weight:800}
+.ai-small{max-width:760px;margin:24px auto 0;font-size:14px;line-height:1.8;color:var(--text-light)}
+.ai-small.center{text-align:center}
+
+/* しくみの図 */
+.ai-flow{display:flex;align-items:stretch;justify-content:center}
+.ai-node{flex:1;min-width:0;padding:22px 14px;border-radius:18px;text-align:center;background:#fff;border:1px solid #DCEBE9;box-shadow:0 10px 26px rgba(20,96,107,.08)}
+.ai-node .ai-ico{width:56px;height:56px;margin:0 auto 12px;border-radius:18px}
+.ai-node img{display:block;width:56px;height:56px;margin:0 auto 12px;border-radius:14px}
+.ai-node h3{font-size:17px;font-weight:800;color:var(--ink)}
+.ai-node p{margin-top:6px;font-size:13.5px;line-height:1.65;color:var(--text-light)}
+.ai-arrow{flex:none;width:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--coral)}
+.ai-arrow svg{width:40px;height:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ai-arrow svg.lock{width:18px;height:18px;stroke-width:2.4;color:#14606B}
+.ai-arrow small{font-size:11px;font-weight:800;line-height:1.3;text-align:center;color:#14606B}
+@media (max-width:860px){.ai-hero{padding:52px 0 60px}.ai-hero-inner{grid-template-columns:1fr;gap:36px}.ai-flow{flex-direction:column}.ai-arrow{width:auto;height:58px;flex-direction:row;gap:8px}.ai-arrow svg:not(.lock){transform:rotate(90deg);width:32px}}
+
+/* つなぎ方 */
+.ai-addr{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
+.ai-addr code{flex:1;min-width:0;padding:10px 12px;border-radius:10px;background:#F3F9F8;border:1px dashed #9CD3CB;font-size:14px;font-weight:700;color:var(--ink);word-break:break-all}
+.ai-copy{flex:none;padding:9px 16px;border:0;border-radius:999px;background:var(--crimson);color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.ai-copy.done{background:var(--teal)}
+.ai-pick{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:780px;margin:0 auto}
+.ai-pick a{display:block;padding:24px;border-radius:18px;background:#fff;border:2px solid #DCEBE9;text-decoration:none;color:var(--ink);transition:transform .2s,border-color .2s,box-shadow .2s}
+.ai-pick a:hover{transform:translateY(-3px);border-color:var(--teal);box-shadow:0 14px 30px rgba(20,96,107,.16)}
+.ai-pick b{display:block;margin-bottom:6px;font-size:22px;font-weight:800}
+.ai-pick span{display:block;font-size:14px;line-height:1.7;color:var(--text-light)}
+.ai-pick em{display:inline-block;margin-top:10px;padding:3px 12px;border-radius:999px;background:var(--mint);color:#0C4A55;font-size:12px;font-weight:800;font-style:normal}
+@media (max-width:640px){.ai-pick{grid-template-columns:1fr}}
+.ai-steps{list-style:none;counter-reset:ais;display:grid;gap:14px;max-width:820px;margin:0 auto}
+.ai-steps>li{position:relative;counter-increment:ais;padding:20px 22px 20px 80px;border-radius:16px;background:#fff;border:1px solid #DCEBE9;box-shadow:0 8px 20px rgba(20,96,107,.06)}
+.ai-steps>li::before{content:counter(ais);position:absolute;left:20px;top:18px;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--coral));color:#fff;font-size:19px;font-weight:800}
+.ai-steps h3{margin-bottom:4px;font-size:17px;font-weight:800;color:var(--ink)}
+.ai-steps p{font-size:15px;line-height:1.8;color:var(--text)}
+@media (max-width:560px){.ai-steps>li{padding:18px 16px 18px 64px}.ai-steps>li::before{left:14px;width:36px;height:36px;font-size:16px}}
+
+/* 入力フォームの見本（ChatGPT） */
+.ai-fm{margin-top:16px;padding:18px;border-radius:16px;background:#212121;color:#ECECEC}
+.ai-fm-title{margin-bottom:14px;font-size:16px;font-weight:800;color:#fff}
+.ai-fm-row{display:grid;grid-template-columns:1fr 30px;gap:10px;align-items:center;margin-bottom:12px}
+.ai-fm-l{display:block;margin-bottom:4px;font-size:12px;color:#A8A8A8}
+.ai-fm-in{padding:10px 12px;border-radius:10px;border:1px solid var(--gold);background:#2B2B2B;color:#fff;font-size:14px;font-weight:600;word-break:break-all;box-shadow:0 0 0 2px rgba(240,192,72,.28)}
+.ai-fm-in.seg{display:flex;gap:6px;padding:4px;background:#1A1A1A}
+.ai-fm-in.seg span{padding:6px 14px;border-radius:8px;color:#A8A8A8;font-size:13px}
+.ai-fm-in.seg span.on{background:#fff;color:#111}
+.ai-fm-n{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--ink);font-size:14px;font-weight:800}
+.ai-fm-legend{list-style:none;counter-reset:fml;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.ai-fm-legend li{counter-increment:fml;position:relative;padding-left:38px;font-size:14px;line-height:1.7;color:var(--text)}
+.ai-fm-legend li::before{content:counter(fml);position:absolute;left:0;top:0;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--gold);color:var(--ink);font-size:13px;font-weight:800}
+
+/* 頼み方の例・つまずき・安全 */
+.ai-try{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;max-width:940px;margin:0 auto}
+.ai-try-item{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:#fff;border:1px solid #DCEBE9;border-left:5px solid var(--mint)}
+.ai-try-item p{flex:1;min-width:0;font-size:14.5px;font-weight:700;line-height:1.65;color:var(--ink)}
+.ai-q{max-width:820px;margin:0 auto 10px;overflow:hidden;border-radius:14px;background:#fff;border:1px solid #DCEBE9}
+.ai-q summary{position:relative;padding:16px 48px 16px 20px;cursor:pointer;list-style:none;font-weight:800;color:var(--ink)}
+.ai-q summary::-webkit-details-marker{display:none}
+.ai-q summary::after{content:'+';position:absolute;right:20px;top:10px;font-size:26px;font-weight:700;color:var(--coral)}
+.ai-q[open] summary::after{content:'−'}
+.ai-q p{padding:0 20px 18px;font-size:15px;line-height:1.8;color:var(--text)}
+.ai-detail-body{padding:0 20px 18px}
+.ai-detail-body ul{margin:0 0 14px 20px}
+.ai-detail-body li{margin-bottom:8px;font-size:15px;line-height:1.8}
+.ai-detail-body p{padding:0;margin-bottom:12px}
+.ai-detail-body a{color:var(--crimson);font-weight:700}
+.ai-contact{max-width:820px;margin:32px auto 0}
