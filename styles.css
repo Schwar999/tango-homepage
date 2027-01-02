@@ -1367,3 +1367,7 @@ html{scroll-behavior:smooth}
 .ai-detail-body p{padding:0;margin-bottom:12px}
 .ai-detail-body a{color:var(--crimson);font-weight:700}
 .ai-contact{max-width:820px;margin:32px auto 0}
+
+/* ===== v7: AI 連携ページ: 「ほかの方法」の中の手順 ===== */
+.ai-detail-body .ai-steps{max-width:none;margin:14px 0 6px}
+.ai-detail-body .ai-steps>li{box-shadow:none}
