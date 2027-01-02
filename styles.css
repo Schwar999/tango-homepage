@@ -1203,3 +1203,26 @@ html[lang="ja"] .shot .shot-ja{display:block}
 .deck-card-2 .dia{border-color:var(--coral)}
 .deck-card .dia{width:14px;height:14px}
 .store-list li::before,.mini-list li::before{box-sizing:border-box;width:10px;height:10px;border:3px solid var(--coral);background:transparent;border-radius:50%;transform:none}
+
+
+/* ===== v5: ヘッダーと、ヒーローの華やかさ（配色は、これまでのまま）。2027-01 ===== */
+
+/* ヘッダー: 上の 4 色の帯・影・メニューの下線・ボタンのグラデーション */
+.navbar,.legal-page-nav{box-shadow:0 6px 24px rgba(20,96,107,.10)}
+.navbar::before,.legal-page-nav::before{content:'';position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--coral),var(--mint),var(--teal),var(--crimson));z-index:1}
+.nav-menu a{position:relative}
+.nav-menu a::after{content:'';position:absolute;left:0;right:0;bottom:-8px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--gold),var(--coral));transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.nav-menu a:hover::after{transform:scaleX(1)}
+.navbar .btn-primary{background:linear-gradient(135deg,#14606B,#309CA8);box-shadow:0 4px 14px rgba(20,96,107,.30)}
+.navbar .btn-primary:hover{background:linear-gradient(135deg,#0C4A55,#14606B);box-shadow:0 8px 20px rgba(20,96,107,.35)}
+
+/* ヒーロー: アイコンの輪とカードの形の飾り（images/hero-deco.svg。ゆっくり浮く）・電話の後ろの光・3 色の線 */
+.hero-background::after{display:block;content:'';position:absolute;inset:0;background:url('images/hero-deco.svg') center/cover no-repeat;opacity:1;pointer-events:none;animation:heroFloat 22s ease-in-out infinite alternate}
+@keyframes heroFloat{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(0,-14px,0) scale(1.03)}}
+@media (prefers-reduced-motion:reduce){.hero-background::after{animation:none}}
+.hero-title::after{width:96px;height:5px;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--coral),var(--mint))}
+.hero::after{height:6px;background:linear-gradient(90deg,var(--gold),var(--coral),var(--mint),var(--teal))}
+.btn-hero{box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.btn-hero:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(0,0,0,.32)}
+.hero-demo::before{content:'';position:absolute;inset:-8% -14%;background:radial-gradient(closest-side,rgba(168,238,228,.30),transparent 72%);z-index:-1;pointer-events:none}
+@media (max-width:900px){.hero-background::after{background-position:70% center}.hero-demo::before{inset:-4% -8%}}
