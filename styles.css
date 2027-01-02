@@ -6,14 +6,14 @@
 
 :root {
     /* クリムゾン（メインカラー） */
-    --crimson:#5B2BC0;
-    --crimson-light:#8E6FD8;
-    --crimson-pale:#F1ECFB;
+    --crimson:#14606B;
+    --crimson-light:#309CA8;
+    --crimson-pale:#EAF7F5;
 
     /* ネイビー（第3カラー: アプリのprimaryColorに一致） */
-    --navy:#1E0B4A;
-    --navy-mid:#8E6FD8;
-    --navy-pale:#F1ECFB;
+    --navy:#1B2F45;
+    --navy-mid:#309CA8;
+    --navy-pale:#EAF7F5;
 
     /* デモフォン専用カラー（アプリの実カラーに一致） */
     --demo-blue:     #1E88E5;   /* blue[600]: Add to deckボタン・スピーカーアイコン */
@@ -35,13 +35,13 @@
     --demo-num-txt:  #3949AB;   /* indigo[700]: 意味番号バッジテキスト */
 
     /* 共通 */
-    --bg:            #FBF9FE;
+    --bg:            #FFF8EC;
     --white:         #FFFFFF;
     --text:          #212121;
     --text-light:    #757575;
     --border:        #E0E0E0;
     --secondary:     #C4A6A6;
-    --accent:        #9EE452;
+    --accent:        #F0C048;
 }
 
 body {
@@ -108,7 +108,7 @@ body {
 .btn-primary:hover {
     background: var(--crimson-light);
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(91,43,192,0.3);
+    box-shadow: 0 8px 20px rgba(20,96,107,0.3);
 }
 
 .btn-outline { background: transparent; color: var(--crimson); border-color: var(--crimson); display: block; }
@@ -135,7 +135,7 @@ body {
 
 .hero-background {
     position: absolute; inset: 0;
-    background: linear-gradient(135deg,#2B0F6E 0%,#5B2BC0 58%,#7B3FD3 100%);
+    background: linear-gradient(135deg,#0C4A55 0%,#14606B 55%,#1B2F45 100%);
     z-index: -1;
 }
 
@@ -572,14 +572,14 @@ section { padding: 100px 0; }
 .feature-icon i { width: 26px; height: 26px; }
 
 /* Crimsonアイコン */
-.icon-crimson { background: rgba(91,43,192,0.1); }
+.icon-crimson { background: rgba(20,96,107,0.1); }
 .icon-crimson i { color: var(--crimson); }
-.feature-card:hover .icon-crimson { background: rgba(91,43,192,0.15); }
+.feature-card:hover .icon-crimson { background: rgba(20,96,107,0.15); }
 
 /* Navyアイコン */
-.icon-navy { background: rgba(30,11,74,0.1); }
+.icon-navy { background: rgba(27,47,69,0.1); }
 .icon-navy i { color: var(--navy); }
-.feature-card:hover .icon-navy { background: rgba(30,11,74,0.15); }
+.feature-card:hover .icon-navy { background: rgba(27,47,69,0.15); }
 
 .feature-card h3 { font-size: 20px; font-weight: 700; color: var(--crimson); margin-bottom: 12px; }
 .feature-card p { color: var(--text-light); line-height: 1.7; font-size: 15px; }
@@ -601,8 +601,8 @@ section { padding: 100px 0; }
     color: var(--white); flex-shrink: 0;
 }
 /* ステップカラー交互 */
-.step-crimson { background: var(--crimson); box-shadow: 0 4px 20px rgba(91,43,192,0.3); }
-.step-navy    { background: var(--navy);    box-shadow: 0 4px 20px rgba(30,11,74,0.3); }
+.step-crimson { background: var(--crimson); box-shadow: 0 4px 20px rgba(20,96,107,0.3); }
+.step-navy    { background: var(--navy);    box-shadow: 0 4px 20px rgba(27,47,69,0.3); }
 
 .step-content h3 { font-size: 24px; font-weight: 700; color: var(--text); margin-bottom: 12px; }
 .step-content p { color: var(--text-light); font-size: 16px; line-height: 1.7; }
@@ -664,7 +664,7 @@ section { padding: 100px 0; }
 .pricing-card.featured {
     background: var(--crimson); border-color: var(--crimson);
     transform: scale(1.03);
-    box-shadow: 0 12px 40px rgba(91,43,192,0.3);
+    box-shadow: 0 12px 40px rgba(20,96,107,0.3);
 }
 
 /* featuredカード内を全て白テキストに */
@@ -883,11 +883,11 @@ section { padding: 100px 0; }
 }
 
 /* ===== v2: ロゴ由来の幾何学テーマ ===== */
-:root{--gold:#9EE452;--coral:#6B35C8;--mint:#B79CF0;--teal:#8E6FD8;--ink:#1E0B4A}
+:root{--gold:#F0C048;--coral:#E46048;--mint:#6CCCC0;--teal:#309CA8;--ink:#1B2F45}
 h1,h2,h3{font-family:'Outfit','Noto Sans JP',sans-serif;letter-spacing:-.5px}
 .hero-background::after{content:'';position:absolute;inset:0;opacity:.9;
- background:repeating-conic-gradient(from 0deg at 78% 50%,rgba(158,228,82,.13) 0 5deg,transparent 5deg 10deg),
- repeating-radial-gradient(circle at 78% 50%,transparent 0 46px,rgba(107,53,200,.18) 46px 50px)}
+ background:repeating-conic-gradient(from 0deg at 78% 50%,rgba(240,192,72,.13) 0 5deg,transparent 5deg 10deg),
+ repeating-radial-gradient(circle at 78% 50%,transparent 0 46px,rgba(228,96,72,.18) 46px 50px)}
 .hero::after{content:'';position:absolute;left:0;right:0;bottom:0;height:18px;
  background:linear-gradient(135deg,var(--gold) 25%,transparent 25%) 0 0/36px 18px,linear-gradient(225deg,var(--gold) 25%,transparent 25%) 0 0/36px 18px,var(--coral)}
 .hero-title{text-shadow:0 2px 0 rgba(0,0,0,.15)}
@@ -897,7 +897,7 @@ h1,h2,h3{font-family:'Outfit','Noto Sans JP',sans-serif;letter-spacing:-.5px}
 .pricing-card.featured .dia{background:var(--gold)}
 .pricing-features li i.dia{width:9px;height:9px}
 .badge{background:var(--gold);color:var(--ink)}
-.pricing-card.featured{background:linear-gradient(160deg,#5B2BC0,#2B0F6E)}
+.pricing-card.featured{background:linear-gradient(160deg,#14606B,#0C4A55)}
 .deck-card .dia{width:14px;height:14px;background:var(--gold)}.deck-card-2 .dia{background:var(--coral)}
 .deck-card em{font-style:normal;font-size:11px;font-weight:700;color:var(--coral)}
 /* リボン */
@@ -926,9 +926,9 @@ h1,h2,h3{font-family:'Outfit','Noto Sans JP',sans-serif;letter-spacing:-.5px}
 .step:nth-child(1) .step-number{background:var(--coral);border-radius:50%}
 .step:nth-child(2) .step-number{background:var(--teal);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);box-shadow:none}
 .step:nth-child(3) .step-number{background:var(--gold);color:var(--ink);clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%);box-shadow:none}
-.step:nth-child(4) .step-number{background:repeating-conic-gradient(var(--ink) 0 15deg,#3B1F7A 15deg 30deg);border-radius:50%}
+.step:nth-child(4) .step-number{background:repeating-conic-gradient(var(--ink) 0 15deg,#2c4a6b 15deg 30deg);border-radius:50%}
 .step-content h3{font-size:20px}.step-content p{font-size:14px}
-.how-it-works{background:#F1ECFB}
+.how-it-works{background:#EAF7F5}
 /* デモ追加分 */
 .phone-screen{font-family:'Noto Sans JP',sans-serif}
 .demo-home-input-inner{font-family:Kodchasan,'Noto Sans JP',sans-serif}
@@ -963,10 +963,10 @@ h1,h2,h3{font-family:'Outfit','Noto Sans JP',sans-serif;letter-spacing:-.5px}
 .showcase{background:var(--white)}
 .sc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:36px}
 .sc-stage{border-radius:28px;min-height:300px;padding:28px;display:flex;flex-direction:column;justify-content:center;gap:12px;margin-bottom:20px;position:relative;overflow:hidden}
-.s-teal{background:repeating-radial-gradient(circle at 100% 0,#5B2BC0 0 22px,#6B3FD0 22px 44px)}
-.s-coral{background:repeating-conic-gradient(from 0deg at 0 100%,#7ED321 0 7deg,#8FDD3C 7deg 14deg)}
-.s-gold{background:radial-gradient(circle,#7FCB2E 2.5px,transparent 3px) 0 0/18px 18px,#9EE452}
-.s-ink{background:linear-gradient(135deg,#3B1F7A 25%,transparent 25%) -14px 0/28px 28px,linear-gradient(225deg,#3B1F7A 25%,transparent 25%) -14px 0/28px 28px,#1E0B4A}
+.s-teal{background:repeating-radial-gradient(circle at 100% 0,#14606B 0 22px,#1a6f7b 22px 44px)}
+.s-coral{background:repeating-conic-gradient(from 0deg at 0 100%,#E46048 0 7deg,#EC7A64 7deg 14deg)}
+.s-gold{background:radial-gradient(circle,#E8B23A 2.5px,transparent 3px) 0 0/18px 18px,#F0C048}
+.s-ink{background:linear-gradient(135deg,#2c4a6b 25%,transparent 25%) -14px 0/28px 28px,linear-gradient(225deg,#2c4a6b 25%,transparent 25%) -14px 0/28px 28px,#1B2F45}
 .sc-panel h3{font-size:22px;color:var(--ink);margin-bottom:8px}.sc-panel p{color:var(--text-light);font-size:15px}
 .ui{background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.2);font-family:'Noto Sans JP',sans-serif;color:#212121}
 .ui-tags{display:flex;gap:6px;justify-content:flex-end}.ui-tags span{display:inline-block!important;font-size:12px}
@@ -988,18 +988,18 @@ h1,h2,h3{font-family:'Outfit','Noto Sans JP',sans-serif;letter-spacing:-.5px}
 .hero-background::after{display:none}
 .hero::after{height:5px;background:var(--gold)}
 .hero-title::after{width:56px;height:4px;background:var(--gold)}
-section+section{border-top:1px solid rgba(30,11,74,.08)}
+section+section{border-top:1px solid rgba(27,47,69,.08)}
 .badge{background:var(--gold);color:var(--ink)}
 .feature-pattern{height:60px;border-radius:12px;margin-bottom:18px}
 .feature-pattern::after{font-size:30px;right:14px;bottom:auto;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.95)}
-.p1{background:radial-gradient(circle at 12% 50%,#9EE452 0 18px,transparent 19px),#8E6FD8}
-.p2{background:linear-gradient(135deg,#9EE452 0 30%,transparent 30%),#6B35C8}
-.p3{background:repeating-linear-gradient(90deg,#5B2BC0 0 3px,transparent 3px 14px),#B79CF0}
-.p4{background:radial-gradient(circle at 12% 120%,#6B35C8 0 34px,transparent 35px),#9EE452}
-.p5{background:radial-gradient(circle,rgba(255,255,255,.45) 2px,transparent 2.5px) 0 0/14px 14px,#5B2BC0}
-.p6{background:linear-gradient(45deg,#9EE452 0 25%,transparent 25%),#8E6FD8}
-.p7{background:radial-gradient(circle at 12% 50%,transparent 0 12px,#9EE452 13px 18px,transparent 19px),#6B35C8}
-.p8{background:linear-gradient(90deg,#B79CF0 0 33%,#8E6FD8 33% 66%,#5B2BC0 66%)}
+.p1{background:radial-gradient(circle at 12% 50%,#F0C048 0 18px,transparent 19px),#309CA8}
+.p2{background:linear-gradient(135deg,#F0C048 0 30%,transparent 30%),#E46048}
+.p3{background:repeating-linear-gradient(90deg,#14606B 0 3px,transparent 3px 14px),#6CCCC0}
+.p4{background:radial-gradient(circle at 12% 120%,#E46048 0 34px,transparent 35px),#F0C048}
+.p5{background:radial-gradient(circle,rgba(255,255,255,.45) 2px,transparent 2.5px) 0 0/14px 14px,#14606B}
+.p6{background:linear-gradient(45deg,#F0C048 0 25%,transparent 25%),#309CA8}
+.p7{background:radial-gradient(circle at 12% 50%,transparent 0 12px,#F0C048 13px 18px,transparent 19px),#E46048}
+.p8{background:linear-gradient(90deg,#6CCCC0 0 33%,#309CA8 33% 66%,#14606B 66%)}
 .sc-grid{gap:44px 40px}
 .sc-stage{background:#F3F7F7!important;min-height:340px;border-radius:24px;align-items:center}
 .s-a{background:#E3F4F2!important}.s-b{background:#FDEBE5!important}.s-c{background:#FFF3D1!important}.s-d{background:#EEF1F6!important}
@@ -1029,13 +1029,13 @@ section+section{border-top:1px solid rgba(30,11,74,.08)}
 .flow{display:grid;grid-template-columns:repeat(4,1fr);max-width:980px;margin:0 auto}
 .flow-item{text-align:center;position:relative;padding:0 16px}
 .fn{width:64px;height:64px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font:800 26px Outfit;color:#fff}
-.fn1{background:#6B35C8;border-radius:50%}.fn2{background:#8E6FD8;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
-.fn3{background:#9EE452;color:var(--ink);clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%)}.fn4{background:#5B2BC0;border-radius:12px}
+.fn1{background:#E46048;border-radius:50%}.fn2{background:#309CA8;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.fn3{background:#F0C048;color:var(--ink);clip-path:polygon(25% 5%,75% 5%,100% 50%,75% 95%,25% 95%,0 50%)}.fn4{background:#14606B;border-radius:12px}
 .flow-item h3{font-size:19px;color:var(--ink)}.flow-item p{font-size:14px;color:var(--text-light);margin-top:6px}
-.flow-item:not(:last-child)::before{content:'';position:absolute;top:31px;left:calc(50% + 44px);right:-26px;height:2px;background:#8E6FD8}
-.flow-item:not(:last-child)::after{content:'';position:absolute;top:24px;right:-30px;border:8px solid transparent;border-left:12px solid #8E6FD8}
+.flow-item:not(:last-child)::before{content:'';position:absolute;top:31px;left:calc(50% + 44px);right:-26px;height:2px;background:#309CA8}
+.flow-item:not(:last-child)::after{content:'';position:absolute;top:24px;right:-30px;border:8px solid transparent;border-left:12px solid #309CA8}
 @media(max-width:760px){.flow{grid-template-columns:1fr;gap:40px}.flow-item::before{display:none}
-.flow-item:not(:last-child)::after{top:auto;bottom:-34px;right:calc(50% - 8px);border-left-color:transparent;border-top-color:#8E6FD8;border-top-width:12px;border-left-width:8px}}
+.flow-item:not(:last-child)::after{top:auto;bottom:-34px;right:calc(50% - 8px);border-left-color:transparent;border-top-color:#309CA8;border-top-width:12px;border-left-width:8px}}
 .store-list{list-style:none;margin:16px 0;display:grid;gap:10px}
 .store-list li{display:flex;gap:12px;align-items:baseline;font-size:15px;color:var(--ink)}
 .store-list li::before{content:'';width:8px;height:8px;background:var(--coral);transform:rotate(45deg);flex-shrink:0}
@@ -1084,7 +1084,7 @@ section+section{border-top:1px solid rgba(30,11,74,.08)}
 .dm-nav b{width:16px;height:16px;border:2px solid currentColor;border-radius:50%}.dm-nav em{font-style:normal}
 .dm-nav .on{color:#7E57C2}.dm-nav .on b{background:currentColor}
 
-.p9{background:repeating-radial-gradient(circle at 12% 50%,#9EE452 0 4px,transparent 4px 12px),#5B2BC0}
+.p9{background:repeating-radial-gradient(circle at 12% 50%,#F0C048 0 4px,transparent 4px 12px),#14606B}
 
 /* ===== よくある質問 ===== */
 .faq{background:var(--white)}
@@ -1165,7 +1165,7 @@ section+section{border-top:1px solid rgba(30,11,74,.08)}
 .shots{background:var(--crimson-pale);padding:72px 0}
 .shots-grid{display:grid;grid-template-columns:repeat(3,minmax(0,260px));justify-content:center;gap:40px;margin-top:40px}
 .shot{margin:0;text-align:center}
-.shot img{display:block;width:100%;height:auto;border-radius:28px;border:1px solid var(--border);box-shadow:0 18px 40px rgba(30,11,74,.16);background:#fff}
+.shot img{display:block;width:100%;height:auto;border-radius:28px;border:1px solid var(--border);box-shadow:0 18px 40px rgba(27,47,69,.16);background:#fff}
 .shot .shot-ja,html[lang="ja"] .shot .shot-en{display:none}
 html[lang="ja"] .shot .shot-ja{display:block}
 .shot figcaption{margin-top:16px;font-size:.95rem;line-height:1.6;color:var(--ink)}
@@ -1175,38 +1175,29 @@ html[lang="ja"] .shot .shot-ja{display:block}
 .legal-content code.mcp-url { display: inline-block; padding: 8px 12px; background: #f3f0fb; border-radius: 8px; font-size: 0.95em; word-break: break-all; }
 
 
-/* ===== v4: 新ロゴと、アプリのブランド色（紫・緑）。2027-01 =====
-   色: 紫（アプリのブランド色 #7E57C2 系。アイコンのカード #6B35C8）と、緑（アイコンのリング #9EE452）。
-   役割の対応: --gold = 緑（アクセント）/ --coral = 濃い紫 / --teal = 中間の紫 / --mint = 薄い紫 / --ink = 深い紫。
-   飾りの形: アイコンの「リング」を、箇条書きの印にする。 */
-:root{--gold:#9EE452;--coral:#6B35C8;--mint:#B79CF0;--teal:#8E6FD8;--ink:#1E0B4A}
+/* ===== v4: 新ロゴ・見出しの折り返し・飾りの形（配色は、これまでのまま）。2027-01 ===== */
 
 /* ロゴ: 新しいアプリアイコン + 文字 */
 .logo-link{gap:10px}
-.logo-icon{width:38px;height:38px;border-radius:9px;display:block;flex-shrink:0;box-shadow:0 2px 8px rgba(91,43,192,.25)}
-.logo-text{font-family:'Outfit','Noto Sans JP',sans-serif;font-weight:800;font-size:25px;letter-spacing:-.6px;line-height:1;
-  background:linear-gradient(135deg,#5B2BC0,#2B0F6E);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.logo-icon{width:38px;height:38px;border-radius:9px;display:block;flex-shrink:0;box-shadow:0 2px 8px rgba(27,47,69,.2)}
+.logo-text{font-family:'Outfit','Noto Sans JP',sans-serif;font-weight:800;font-size:25px;letter-spacing:-.6px;line-height:1;color:var(--ink)}
 .footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:16px}
 .footer-logo .logo-icon{box-shadow:0 0 0 1px rgba(255,255,255,.2)}
-.footer-logo .logo-text{background:none;-webkit-text-fill-color:#fff;color:#fff}
+.footer-logo .logo-text{color:#fff}
 
 /* ヒーローの見出し: 文節ごとに折り返し（途中で切れない）。サイズは、列の幅（2 列のとき 546px）から決める */
 .hero-title{font-size:clamp(28px,3.3vw,42px);line-height:1.25;letter-spacing:-.5px;text-wrap:balance}
 .hero-title .nb{display:inline-block}
 .hero-title:lang(ja){font-size:clamp(24px,3.2vw,40px);line-height:1.4;letter-spacing:0}
-.hero-title::after{width:64px;height:5px;border-radius:3px}
 @media (max-width:900px){
   .hero-title{font-size:clamp(28px,6.4vw,42px)}
   .hero-title:lang(ja){font-size:clamp(24px,6.4vw,40px)}
   .hero-title::after{margin-left:auto;margin-right:auto}
 }
 
-/* 飾り: ひし形 → リング */
+/* 飾り: ひし形 → リング（アイコンの輪の形。色は、これまでのまま） */
 .dia{width:10px;height:10px;box-sizing:border-box;border:3px solid var(--coral);background:transparent!important;border-radius:50%;transform:none}
 .pricing-card.featured .dia,.deck-card .dia{border-color:var(--gold)}
 .deck-card-2 .dia{border-color:var(--coral)}
 .deck-card .dia{width:14px;height:14px}
 .store-list li::before,.mini-list li::before{box-sizing:border-box;width:10px;height:10px;border:3px solid var(--coral);background:transparent;border-radius:50%;transform:none}
-
-/* ボタン・リンクの色味（紫） */
-.btn-primary:hover{box-shadow:0 8px 20px rgba(91,43,192,.3)}
